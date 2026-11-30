@@ -1,25 +1,16 @@
-# sofia.field.transfer
+# sofia.field.transfer package
 
-### sofia.field.transfer.transfer(expr: \_\_annotationlib_name_1_\_ | CodegenAST, output_field=None)
+## Submodules
 
-Transfer IR code or single expression to output domain(s).
+* [sofia.field.transfer.base](sofia.field.transfer.base.md)
+  * [`Transfer`](sofia.field.transfer.base.md#sofia.field.transfer.base.Transfer)
+    * [`Transfer.doit()`](sofia.field.transfer.base.md#sofia.field.transfer.base.Transfer.doit)
+  * [`TransferGridGrid`](sofia.field.transfer.base.md#sofia.field.transfer.base.TransferGridGrid)
+  * [`TransferScalarGrid`](sofia.field.transfer.base.md#sofia.field.transfer.base.TransferScalarGrid)
+  * [`TransferGridScalar`](sofia.field.transfer.base.md#sofia.field.transfer.base.TransferGridScalar)
+  * [`insert_transfers()`](sofia.field.transfer.base.md#sofia.field.transfer.base.insert_transfers)
 
-If a single expression (sp.Expr) is given, an optional output_field
-can be passed, from which the output domain is extracted.
-
-If a general block of IR code is passed, the output domains will be
-extracted from the individual assignments within the code, and passing
-an output_field argument is not allowed.
-
-* **Parameters:**
-  * **expr** – Single expression or IR code.
-  * **output_field** – (Only allowed for single expressions) output field from which the output
-    domain is extracted.
-* **Returns:**
-  Expression or IR code with expressions transferred to appropriate output
-  domain(s).
-* **Return type:**
-  transferred_expr
+## Module contents
 
 ### *class* sofia.field.transfer.Transfer(expr: Expr, to: [Locus](sofia.field.locus.md#sofia.field.locus.Locus) | None = None, \*\*kwargs)
 
@@ -79,6 +70,8 @@ v + 2*TransferGridGrid(w, GridFieldLocus(Grid(ndim=2), (0, 1), (0, 0)))
 u + v
 ```
 
+#### is_commutative *= True*
+
 #### doit(deep: bool = True, \*\*hints: object) → Expr
 
 Resolve and dispatch all transfer operators in the expression.
@@ -92,17 +85,31 @@ Resolve and dispatch all transfer operators in the expression.
     are inserted.
   * **\*\*hints** – Unused, accepted for compatibility with sp.Basic.doit.
 
+#### default_assumptions *= {'commutative': True}*
+
 ### *class* sofia.field.transfer.TransferGridGrid(expr: Expr, to: [Locus](sofia.field.locus.md#sofia.field.locus.Locus) | None = None, \*\*kwargs)
 
-Bases: [`Transfer`](#sofia.field.transfer.Transfer)
+Bases: [`Transfer`](sofia.field.transfer.base.md#sofia.field.transfer.base.Transfer)
 
-### *class* sofia.field.transfer.TransferScalarGrid(expr: Expr, to: [Locus](sofia.field.locus.md#sofia.field.locus.Locus) | None = None, \*\*kwargs)
+#### default_assumptions *= {'commutative': True}*
 
-Bases: [`Transfer`](#sofia.field.transfer.Transfer)
+#### is_commutative *= True*
 
 ### *class* sofia.field.transfer.TransferGridScalar(expr: Expr, to: [Locus](sofia.field.locus.md#sofia.field.locus.Locus) | None = None, \*\*kwargs)
 
-Bases: [`Transfer`](#sofia.field.transfer.Transfer)
+Bases: [`Transfer`](sofia.field.transfer.base.md#sofia.field.transfer.base.Transfer)
+
+#### default_assumptions *= {'commutative': True}*
+
+#### is_commutative *= True*
+
+### *class* sofia.field.transfer.TransferScalarGrid(expr: Expr, to: [Locus](sofia.field.locus.md#sofia.field.locus.Locus) | None = None, \*\*kwargs)
+
+Bases: [`Transfer`](sofia.field.transfer.base.md#sofia.field.transfer.base.Transfer)
+
+#### default_assumptions *= {'commutative': True}*
+
+#### is_commutative *= True*
 
 ### sofia.field.transfer.insert_transfers(expr: Basic) → Basic
 
@@ -121,3 +128,24 @@ nodes) to insert the low-level transfer operators this requires.
   a bare Transfer.
 * **Return type:**
   [expr](sofia.ir.md#sofia.ir.SolveCirculant.expr)
+
+### sofia.field.transfer.transfer(expr: \_\_annotationlib_name_1_\_ | CodegenAST, output_field=None)
+
+Transfer IR code or single expression to output domain(s).
+
+If a single expression (sp.Expr) is given, an optional output_field
+can be passed, from which the output domain is extracted.
+
+If a general block of IR code is passed, the output domains will be
+extracted from the individual assignments within the code, and passing
+an output_field argument is not allowed.
+
+* **Parameters:**
+  * **expr** – Single expression or IR code.
+  * **output_field** – (Only allowed for single expressions) output field from which the output
+    domain is extracted.
+* **Returns:**
+  Expression or IR code with expressions transferred to appropriate output
+  domain(s).
+* **Return type:**
+  transferred_expr

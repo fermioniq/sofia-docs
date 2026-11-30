@@ -1,5 +1,32 @@
 # sofia.field package
 
+## Subpackages
+
+* [sofia.field.transfer package](sofia.field.transfer.md)
+  * [Submodules](sofia.field.transfer.md#submodules)
+    * [sofia.field.transfer.base](sofia.field.transfer.base.md)
+      * [`Transfer`](sofia.field.transfer.base.md#sofia.field.transfer.base.Transfer)
+      * [`TransferGridGrid`](sofia.field.transfer.base.md#sofia.field.transfer.base.TransferGridGrid)
+      * [`TransferScalarGrid`](sofia.field.transfer.base.md#sofia.field.transfer.base.TransferScalarGrid)
+      * [`TransferGridScalar`](sofia.field.transfer.base.md#sofia.field.transfer.base.TransferGridScalar)
+      * [`insert_transfers()`](sofia.field.transfer.base.md#sofia.field.transfer.base.insert_transfers)
+  * [Module contents](sofia.field.transfer.md#module-sofia.field.transfer)
+    * [`Transfer`](sofia.field.transfer.md#sofia.field.transfer.Transfer)
+      * [`Transfer.is_commutative`](sofia.field.transfer.md#sofia.field.transfer.Transfer.is_commutative)
+      * [`Transfer.doit()`](sofia.field.transfer.md#sofia.field.transfer.Transfer.doit)
+      * [`Transfer.default_assumptions`](sofia.field.transfer.md#sofia.field.transfer.Transfer.default_assumptions)
+    * [`TransferGridGrid`](sofia.field.transfer.md#sofia.field.transfer.TransferGridGrid)
+      * [`TransferGridGrid.default_assumptions`](sofia.field.transfer.md#sofia.field.transfer.TransferGridGrid.default_assumptions)
+      * [`TransferGridGrid.is_commutative`](sofia.field.transfer.md#sofia.field.transfer.TransferGridGrid.is_commutative)
+    * [`TransferGridScalar`](sofia.field.transfer.md#sofia.field.transfer.TransferGridScalar)
+      * [`TransferGridScalar.default_assumptions`](sofia.field.transfer.md#sofia.field.transfer.TransferGridScalar.default_assumptions)
+      * [`TransferGridScalar.is_commutative`](sofia.field.transfer.md#sofia.field.transfer.TransferGridScalar.is_commutative)
+    * [`TransferScalarGrid`](sofia.field.transfer.md#sofia.field.transfer.TransferScalarGrid)
+      * [`TransferScalarGrid.default_assumptions`](sofia.field.transfer.md#sofia.field.transfer.TransferScalarGrid.default_assumptions)
+      * [`TransferScalarGrid.is_commutative`](sofia.field.transfer.md#sofia.field.transfer.TransferScalarGrid.is_commutative)
+    * [`insert_transfers()`](sofia.field.transfer.md#sofia.field.transfer.insert_transfers)
+    * [`transfer()`](sofia.field.transfer.md#sofia.field.transfer.transfer)
+
 ## Submodules
 
 * [sofia.field.discrete_inverse](sofia.field.discrete_inverse.md)
@@ -63,13 +90,5 @@
     * [`FieldAxisCumSum.eval()`](sofia.field.sums.md#sofia.field.sums.FieldAxisCumSum.eval)
   * [`sum_axis()`](sofia.field.sums.md#sofia.field.sums.sum_axis)
   * [`integrate_axis()`](sofia.field.sums.md#sofia.field.sums.integrate_axis)
-* [sofia.field.transfer](sofia.field.transfer.md)
-  * [`transfer()`](sofia.field.transfer.md#sofia.field.transfer.transfer)
-  * [`Transfer`](sofia.field.transfer.md#sofia.field.transfer.Transfer)
-    * [`Transfer.doit()`](sofia.field.transfer.md#sofia.field.transfer.Transfer.doit)
-  * [`TransferGridGrid`](sofia.field.transfer.md#sofia.field.transfer.TransferGridGrid)
-  * [`TransferScalarGrid`](sofia.field.transfer.md#sofia.field.transfer.TransferScalarGrid)
-  * [`TransferGridScalar`](sofia.field.transfer.md#sofia.field.transfer.TransferGridScalar)
-  * [`insert_transfers()`](sofia.field.transfer.md#sofia.field.transfer.insert_transfers)
 
 ## Module contents
