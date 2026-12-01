@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/White logo thick.png" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>sofia.ir.base - sofia 0.4.7.dev3</title>
+        <title>sofia.ir.base - sofia 0.4.7.dev4</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -185,7 +185,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">sofia 0.4.7.dev3</div></a>
+      <a href="../index.html"><div class="brand">sofia 0.4.7.dev4</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -210,7 +210,7 @@
     <img class="sidebar-logo only-dark" src="../_static/White logo thick.png" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">sofia 0.4.7.dev3</span>
+  <span class="sidebar-brand-text">sofia 0.4.7.dev4</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -647,24 +647,6 @@ solved using Fourier transforms.</p>
 </dd></dl>
 
 <dl class="py class">
-<dt class="sig sig-object py" id="sofia.ir.base.SolveBlockTridiagonal">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.ir.base.</span></span><span class="sig-name descname"><span class="pre">SolveBlockTridiagonal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.base.SolveBlockTridiagonal" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="sofia.ir.token.html#sofia.ir.token.CodegenToken" title="sofia.ir.token.CodegenToken"><code class="xref py py-class docutils literal notranslate"><span class="pre">CodegenToken</span></code></a></p>
-<p>Solve a block-tridiagonal system of equations.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> (<em>sympy.core.containers.Tuple</em>) – Output field symbols.</p></li>
-<li><p><strong>exprs</strong> (<em>sympy.core.containers.Tuple</em>) – A tuple of symbolic matrices representing the blocks of the system.
-The matrices should be of the form (D, A, C) where D is the diagonal,
-A is the lower diagonal, and C is the upper diagonal.</p></li>
-<li><p><strong>b</strong> (<em>sympy.core.containers.Tuple</em>) – Discretised right hand side expressions.</p></li>
-</ul>
-</dd>
-</dl>
-</dd></dl>
-
-<dl class="py class">
 <dt class="sig sig-object py" id="sofia.ir.base.SolveSparse">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.ir.base.</span></span><span class="sig-name descname"><span class="pre">SolveSparse</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.base.SolveSparse" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="sofia.ir.token.html#sofia.ir.token.CodegenToken" title="sofia.ir.token.CodegenToken"><code class="xref py py-class docutils literal notranslate"><span class="pre">CodegenToken</span></code></a></p>
@@ -734,6 +716,41 @@ R = -(diff(u, G.x, 2) + diff(u, G.y, 2)) + u**3 - q</p>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="sofia.ir.base.SolveBlockTridiagonal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.ir.base.</span></span><span class="sig-name descname"><span class="pre">SolveBlockTridiagonal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.base.SolveBlockTridiagonal" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="sofia.ir.token.html#sofia.ir.token.CodegenToken" title="sofia.ir.token.CodegenToken"><code class="xref py py-class docutils literal notranslate"><span class="pre">CodegenToken</span></code></a></p>
+<p>Solve <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">x</span> <span class="pre">=</span> <span class="pre">b</span></code> for an <code class="docutils literal notranslate"><span class="pre">A</span></code> that only couples neighbours along <code class="docutils literal notranslate"><span class="pre">axis</span></code>.</p>
+<p>Each line of cells along <code class="docutils literal notranslate"><span class="pre">axis</span></code> is solved on its own, with the block Thomas
+algorithm.</p>
+<p>Coupling to cells outside the grid is ignored, also on periodic axes.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<em>sympy.core.containers.Tuple</em>) – The unknown fields to solve for. They must have the same locus.
+The solution is written to these fields.</p></li>
+<li><p><strong>exprs</strong> (<em>sp.Tuple</em><em> | </em><a class="reference internal" href="sofia.pde.jacobian.html#sofia.pde.jacobian.Jacobian" title="sofia.pde.jacobian.Jacobian"><em>Jacobian</em></a>) – The operator <code class="docutils literal notranslate"><span class="pre">A</span></code>, as either one expression per field of <code class="docutils literal notranslate"><span class="pre">x</span></code> or a single
+<code class="docutils literal notranslate"><span class="pre">Jacobian</span></code>. It may only couple each cell to itself and to its two
+neighbours along <code class="docutils literal notranslate"><span class="pre">axis</span></code>.</p></li>
+<li><p><strong>b</strong> (<em>sympy.core.containers.Tuple</em>) – The right-hand side, one expression per row.</p></li>
+<li><p><strong>axis</strong> (<em>sympy.core.numbers.Integer</em>) – The grid axis that <code class="docutils literal notranslate"><span class="pre">A</span></code> couples along.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Jacobian</span></code>, for a Newton step on a nonlinear residual <code class="docutils literal notranslate"><span class="pre">R</span></code> that only
+has derivatives along <code class="docutils literal notranslate"><span class="pre">x</span></code></p>
+<p><a href="#id33"><span class="problematic" id="id34">``</span></a><a href="#id35"><span class="problematic" id="id36">`</span></a>python
+from sofia import Grid, fields, ir
+from sofia.pde import diff
+from sofia.pde.jacobian import Jacobian</p>
+<p>G = Grid(ndim=2)
+u, d, q = fields(“u d q”, G)
+R = -diff(u, G.x, 2) + u**3 - q</p>
+<p>token = ir.SolveBlockTridiagonal(d, Jacobian(R, u), -R, axis=0)
+<a href="#id37"><span class="problematic" id="id38">``</span></a><a href="#id39"><span class="problematic" id="id40">`</span></a></p>
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="sofia.ir.base.Checkpoint">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.ir.base.</span></span><span class="sig-name descname"><span class="pre">Checkpoint</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.base.Checkpoint" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="sofia.ir.token.html#sofia.ir.token.CodegenToken" title="sofia.ir.token.CodegenToken"><code class="xref py py-class docutils literal notranslate"><span class="pre">CodegenToken</span></code></a></p>
@@ -750,7 +767,7 @@ more on checkpointing.</p>
 </dl>
 <p class="rubric">Examples</p>
 <p>Checkpoint the body of a batched <code class="docutils literal notranslate"><span class="pre">For</span></code>.</p>
-<p><a href="#id33"><span class="problematic" id="id34">``</span></a><a href="#id35"><span class="problematic" id="id36">`</span></a>python
+<p><a href="#id41"><span class="problematic" id="id42">``</span></a><a href="#id43"><span class="problematic" id="id44">`</span></a>python
 from sofia import Field, Grid, ir</p>
 <p>G = Grid(ndim=1, _shape=(64,))
 u = Field(“u”, domain=G)</p>
@@ -766,8 +783,8 @@ ir.EvalAssignment(u, u * 2 + 1)
 <p>),</p>
 </dd>
 </dl>
-<section id="id37">
-<h2>)<a class="headerlink" href="#id37" title="Link to this heading">¶</a></h2>
+<section id="id45">
+<h2>)<a class="headerlink" href="#id45" title="Link to this heading">¶</a></h2>
 <p>To checkpoint an entire loop body, it’s better to use
 <code class="docutils literal notranslate"><span class="pre">ir.For(...,</span> <span class="pre">checkpoint=True)</span></code> which will apply checkpointing in the same way
 as the example above.</p>
@@ -822,7 +839,7 @@ returned.</p></li>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<p><a href="#id38"><span class="problematic" id="id39">``</span></a><a href="#id40"><span class="problematic" id="id41">`</span></a>python
+<p><a href="#id46"><span class="problematic" id="id47">``</span></a><a href="#id48"><span class="problematic" id="id49">`</span></a>python
 from sofia import Field, Grid, Scalar, ir
 from sofia.field.reductions import Norm</p>
 <p>G = Grid(ndim=3)
@@ -836,7 +853,7 @@ ir.Outputs((u, n_iter)),</p>
 </dd>
 </dl>
 <p>)</p>
-<p><a href="#id42"><span class="problematic" id="id43">``</span></a><a href="#id44"><span class="problematic" id="id45">`</span></a></p>
+<p><a href="#id50"><span class="problematic" id="id51">``</span></a><a href="#id52"><span class="problematic" id="id53">`</span></a></p>
 <dl class="py method">
 <dt class="sig sig-object py" id="sofia.ir.base.While.transform">
 <span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.base.While.transform" title="Link to this definition">¶</a></dt>
@@ -938,8 +955,8 @@ through multiple <cite>.transform()</cite> calls) eventually expand to just
 <li><a class="reference internal" href="#sofia.ir.base.EvalAssignment"><code class="docutils literal notranslate"><span class="pre">EvalAssignment</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.base.CustomFunctionCall"><code class="docutils literal notranslate"><span class="pre">CustomFunctionCall</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.base.SolveCirculant"><code class="docutils literal notranslate"><span class="pre">SolveCirculant</span></code></a></li>
-<li><a class="reference internal" href="#sofia.ir.base.SolveBlockTridiagonal"><code class="docutils literal notranslate"><span class="pre">SolveBlockTridiagonal</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.base.SolveSparse"><code class="docutils literal notranslate"><span class="pre">SolveSparse</span></code></a></li>
+<li><a class="reference internal" href="#sofia.ir.base.SolveBlockTridiagonal"><code class="docutils literal notranslate"><span class="pre">SolveBlockTridiagonal</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.base.Checkpoint"><code class="docutils literal notranslate"><span class="pre">Checkpoint</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.base.While"><code class="docutils literal notranslate"><span class="pre">While</span></code></a><ul>
 <li><a class="reference internal" href="#sofia.ir.base.While.transform"><code class="docutils literal notranslate"><span class="pre">While.transform()</span></code></a></li>
@@ -956,7 +973,7 @@ through multiple <cite>.transform()</cite> calls) eventually expand to just
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=2082720e"></script>
+</div><script src="../_static/documentation_options.js?v=c59c4593"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

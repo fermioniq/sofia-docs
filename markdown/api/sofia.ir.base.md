@@ -311,19 +311,6 @@ solved using Fourier transforms.
   * **expr** – Expression representing the linear operator acting on `x`.
   * **b** – Right-hand side Field.
 
-### *class* sofia.ir.base.SolveBlockTridiagonal(\*args, \*\*kwargs)
-
-Bases: [`CodegenToken`](sofia.ir.token.md#sofia.ir.token.CodegenToken)
-
-Solve a block-tridiagonal system of equations.
-
-* **Parameters:**
-  * **x** (*sympy.core.containers.Tuple*) – Output field symbols.
-  * **exprs** (*sympy.core.containers.Tuple*) – A tuple of symbolic matrices representing the blocks of the system.
-    The matrices should be of the form (D, A, C) where D is the diagonal,
-    A is the lower diagonal, and C is the upper diagonal.
-  * **b** (*sympy.core.containers.Tuple*) – Discretised right hand side expressions.
-
 ### *class* sofia.ir.base.SolveSparse(\*args, \*\*kwargs)
 
 Bases: [`CodegenToken`](sofia.ir.token.md#sofia.ir.token.CodegenToken)
@@ -436,6 +423,58 @@ u, d, q = fields(“u d q”, G)
 R = -(diff(u, G.x, 2) + diff(u, G.y, 2)) + u\*\*3 - q
 
 token = ir.SolveSparse(d, Jacobian(R, u), -R)
+
+```
+``
+```
+
+```
+`
+```
+
+### *class* sofia.ir.base.SolveBlockTridiagonal(\*args, \*\*kwargs)
+
+Bases: [`CodegenToken`](sofia.ir.token.md#sofia.ir.token.CodegenToken)
+
+Solve `A x = b` for an `A` that only couples neighbours along `axis`.
+
+Each line of cells along `axis` is solved on its own, with the block Thomas
+algorithm.
+
+Coupling to cells outside the grid is ignored, also on periodic axes.
+
+* **Parameters:**
+  * **x** (*sympy.core.containers.Tuple*) – The unknown fields to solve for. They must have the same locus.
+    The solution is written to these fields.
+  * **exprs** (*sp.Tuple* *|* [*Jacobian*](sofia.pde.jacobian.md#sofia.pde.jacobian.Jacobian)) – The operator `A`, as either one expression per field of `x` or a single
+    `Jacobian`. It may only couple each cell to itself and to its two
+    neighbours along `axis`.
+  * **b** (*sympy.core.containers.Tuple*) – The right-hand side, one expression per row.
+  * **axis** (*sympy.core.numbers.Integer*) – The grid axis that `A` couples along.
+
+### Examples
+
+A `Jacobian`, for a Newton step on a nonlinear residual `R` that only
+has derivatives along `x`
+
+```
+``
+```
+
+```
+`
+```
+
+python
+from sofia import Grid, fields, ir
+from sofia.pde import diff
+from sofia.pde.jacobian import Jacobian
+
+G = Grid(ndim=2)
+u, d, q = fields(“u d q”, G)
+R = -diff(u, G.x, 2) + u\*\*3 - q
+
+token = ir.SolveBlockTridiagonal(d, Jacobian(R, u), -R, axis=0)
 
 ```
 ``
