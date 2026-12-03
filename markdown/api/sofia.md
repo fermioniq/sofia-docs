@@ -882,3 +882,7 @@ a tuple for better type support.
 >>> (a,) = scalars("a")
 >>> b, c = scalars("b c", positive=True)
 ```
+
+### sofia.to_grid(expr: Expr | Vector | Dyadic, pos: [VectorField](sofia.field.field.md#sofia.field.field.VectorField) | [ParticleDomain](sofia.domain.particle_domain.md#sofia.domain.particle_domain.ParticleDomain) | None = None, kernel: Literal['linear', 'quadratic'] = 'quadratic', deriv: tuple[int, ...] | None = None) → [TransferParticleGrid](sofia.field.transfer.md#sofia.field.transfer.TransferParticleGrid) | \_\_annotationlib_name_1_\_ | \_\_annotationlib_name_2_\_
+
+### sofia.to_particles(expr: Expr | Vector | Dyadic, pos: [VectorField](#sofia.VectorField) | [ParticleDomain](#sofia.ParticleDomain) | None = None, kernel: Literal['linear', 'quadratic'] = 'quadratic', deriv: tuple[int, ...] | None = None) → [TransferGridParticle](sofia.field.transfer.md#sofia.field.transfer.TransferGridParticle) | \_\_annotationlib_name_1_\_ | \_\_annotationlib_name_2_\_

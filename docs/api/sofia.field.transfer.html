@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/White logo thick.png" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>sofia.field.transfer package - sofia 0.4.8.dev2</title>
+        <title>sofia.field.transfer package - sofia 0.4.8.dev3</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -185,7 +185,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">sofia 0.4.8.dev2</div></a>
+      <a href="../index.html"><div class="brand">sofia 0.4.8.dev3</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -210,7 +210,7 @@
     <img class="sidebar-logo only-dark" src="../_static/White logo thick.png" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">sofia 0.4.8.dev2</span>
+  <span class="sidebar-brand-text">sofia 0.4.8.dev3</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -243,6 +243,7 @@
 <li class="toctree-l2 current has-children"><a class="reference internal" href="sofia.field.html">sofia.field package</a><input aria-label="Toggle navigation of sofia.field package" checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l3 current has-children current-page"><a class="current reference internal" href="#">sofia.field.transfer package</a><input aria-label="Toggle navigation of sofia.field.transfer package" checked="" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="sofia.field.transfer.base.html">sofia.field.transfer.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="sofia.field.transfer.particle_grid.html">sofia.field.transfer.particle_grid</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="sofia.field.discrete_inverse.html">sofia.field.discrete_inverse</a></li>
@@ -339,11 +340,29 @@
 <li class="toctree-l2"><a class="reference internal" href="sofia.field.transfer.base.html#sofia.field.transfer.base.insert_transfers"><code class="docutils literal notranslate"><span class="pre">insert_transfers()</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="sofia.field.transfer.particle_grid.html">sofia.field.transfer.particle_grid</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="sofia.field.transfer.particle_grid.html#sofia.field.transfer.particle_grid.TransferGridParticle"><code class="docutils literal notranslate"><span class="pre">TransferGridParticle</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="sofia.field.transfer.particle_grid.html#sofia.field.transfer.particle_grid.TransferParticleGrid"><code class="docutils literal notranslate"><span class="pre">TransferParticleGrid</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="sofia.field.transfer.particle_grid.html#sofia.field.transfer.particle_grid.GridScatter"><code class="docutils literal notranslate"><span class="pre">GridScatter</span></code></a></li>
+</ul>
+</li>
 </ul>
 </div>
 </section>
 <section id="module-sofia.field.transfer">
 <span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-sofia.field.transfer" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="sofia.field.transfer.GridScatter">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.field.transfer.</span></span><span class="sig-name descname"><span class="pre">GridScatter</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">indices</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Tuple</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.field.transfer.GridScatter" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Basic</span></code></p>
+<p>Adds <cite>values[k]</cite> at node <cite>indices[k]</cite> to the grid field is assigned to.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sofia.field.transfer.GridScatter.default_assumptions">
+<span class="sig-name descname"><span class="pre">default_assumptions</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#sofia.field.transfer.GridScatter.default_assumptions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="sofia.field.transfer.Transfer">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.field.transfer.</span></span><span class="sig-name descname"><span class="pre">Transfer</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="sofia.field.locus.html#sofia.field.locus.Locus" title="sofia.field.locus.Locus"><span class="pre">Locus</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.field.transfer.Transfer" title="Link to this definition">¶</a></dt>
@@ -447,6 +466,44 @@ are inserted.</p></li>
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferGridParticle">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.field.transfer.</span></span><span class="sig-name descname"><span class="pre">TransferGridParticle</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="sofia.field.particle_field.html#sofia.field.particle_field.ParticleLocus" title="sofia.field.particle_field.ParticleLocus"><span class="pre">ParticleLocus</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="sofia.field.field.html#sofia.field.field.VectorField" title="sofia.field.field.VectorField"><span class="pre">VectorField</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'linear'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'quadratic'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Symbol</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'quadratic'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deriv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.field.transfer.TransferGridParticle" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="sofia.field.transfer.base.html#sofia.field.transfer.base.Transfer" title="sofia.field.transfer.base.Transfer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transfer</span></code></a></p>
+<p>Grid-to-particle transfer (G2P) of <cite>expr</cite>.</p>
+<p>Interpolates the grid fields in <cite>expr</cite> at <cite>pos</cite> with a specified interpolation
+kernel. <cite>lower</cite> expands it into the weighted sum over the stencil nodes around
+<cite>pos</cite>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>expr</strong> – Expression of grid fields on one locus.</p></li>
+<li><p><strong>to</strong> – Target particle locus.</p></li>
+<li><p><strong>pos</strong> – Particle positions, one per grid axis. If <code class="docutils literal notranslate"><span class="pre">None</span></code>, the transfer pass uses
+the positions of the target domain.</p></li>
+<li><p><strong>kernel</strong> – Interpolation kernel, “linear” or “quadratic”.</p></li>
+<li><p><strong>deriv</strong> – Derivative order per axis of the kernel weights with respect to the particle
+position.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferGridParticle.lower">
+<span class="sig-name descname"><span class="pre">lower</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Expr</span></span></span><a class="headerlink" href="#sofia.field.transfer.TransferGridParticle.lower" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferGridParticle.default_assumptions">
+<span class="sig-name descname"><span class="pre">default_assumptions</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'commutative':</span> <span class="pre">True}</span></span><a class="headerlink" href="#sofia.field.transfer.TransferGridParticle.default_assumptions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferGridParticle.is_commutative">
+<span class="sig-name descname"><span class="pre">is_commutative</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#sofia.field.transfer.TransferGridParticle.is_commutative" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="sofia.field.transfer.TransferGridScalar">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.field.transfer.</span></span><span class="sig-name descname"><span class="pre">TransferGridScalar</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="sofia.field.locus.html#sofia.field.locus.Locus" title="sofia.field.locus.Locus"><span class="pre">Locus</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.field.transfer.TransferGridScalar" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="sofia.field.transfer.base.html#sofia.field.transfer.base.Transfer" title="sofia.field.transfer.base.Transfer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transfer</span></code></a></p>
@@ -458,6 +515,43 @@ are inserted.</p></li>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sofia.field.transfer.TransferGridScalar.is_commutative">
 <span class="sig-name descname"><span class="pre">is_commutative</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#sofia.field.transfer.TransferGridScalar.is_commutative" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferParticleGrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.field.transfer.</span></span><span class="sig-name descname"><span class="pre">TransferParticleGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">expr</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Expr</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">to</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="sofia.field.grid_field.html#sofia.field.grid_field.GridFieldLocus" title="sofia.field.grid_field.GridFieldLocus"><span class="pre">GridFieldLocus</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="sofia.field.field.html#sofia.field.field.VectorField" title="sofia.field.field.VectorField"><span class="pre">VectorField</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Tuple</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">kernel</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Literal</span><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'linear'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'quadratic'</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Symbol</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'quadratic'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">deriv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Tuple</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.field.transfer.TransferParticleGrid" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="sofia.field.transfer.base.html#sofia.field.transfer.base.Transfer" title="sofia.field.transfer.base.Transfer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Transfer</span></code></a></p>
+<p>Particle-to-grid transfer (P2G) of <cite>expr</cite>.</p>
+<p>Spreads <cite>expr</cite> from each particle onto the grid nodes around <cite>pos</cite> with a
+specified interpolation kernel. <cite>lower</cite> gives a <cite>GridScatter</cite> holding the node
+indices and weighted values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>expr</strong> – Expression of particle fields on the domain of <cite>pos</cite>.</p></li>
+<li><p><strong>to</strong> – Target grid locus.</p></li>
+<li><p><strong>pos</strong> – Particle positions, one per grid axis.</p></li>
+<li><p><strong>kernel</strong> – Interpolation kernel, “linear” or “quadratic”.</p></li>
+<li><p><strong>deriv</strong> – Derivative order per axis of the kernel weights with respect to the particle
+position.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferParticleGrid.lower">
+<span class="sig-name descname"><span class="pre">lower</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="sofia.field.grid_field.html#sofia.field.grid_field.GridField" title="sofia.field.grid_field.GridField"><span class="pre">GridField</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="sofia.field.transfer.particle_grid.html#sofia.field.transfer.particle_grid.GridScatter" title="sofia.field.transfer.particle_grid.GridScatter"><span class="pre">GridScatter</span></a></span></span><a class="headerlink" href="#sofia.field.transfer.TransferParticleGrid.lower" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferParticleGrid.default_assumptions">
+<span class="sig-name descname"><span class="pre">default_assumptions</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'commutative':</span> <span class="pre">True}</span></span><a class="headerlink" href="#sofia.field.transfer.TransferParticleGrid.default_assumptions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sofia.field.transfer.TransferParticleGrid.is_commutative">
+<span class="sig-name descname"><span class="pre">is_commutative</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">True</span></span><a class="headerlink" href="#sofia.field.transfer.TransferParticleGrid.is_commutative" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -589,6 +683,10 @@ domain(s).</p>
 <li><a class="reference internal" href="#">sofia.field.transfer package</a><ul>
 <li><a class="reference internal" href="#submodules">Submodules</a></li>
 <li><a class="reference internal" href="#module-sofia.field.transfer">Module contents</a><ul>
+<li><a class="reference internal" href="#sofia.field.transfer.GridScatter"><code class="docutils literal notranslate"><span class="pre">GridScatter</span></code></a><ul>
+<li><a class="reference internal" href="#sofia.field.transfer.GridScatter.default_assumptions"><code class="docutils literal notranslate"><span class="pre">GridScatter.default_assumptions</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#sofia.field.transfer.Transfer"><code class="docutils literal notranslate"><span class="pre">Transfer</span></code></a><ul>
 <li><a class="reference internal" href="#sofia.field.transfer.Transfer.is_commutative"><code class="docutils literal notranslate"><span class="pre">Transfer.is_commutative</span></code></a></li>
 <li><a class="reference internal" href="#sofia.field.transfer.Transfer.doit"><code class="docutils literal notranslate"><span class="pre">Transfer.doit()</span></code></a></li>
@@ -600,9 +698,21 @@ domain(s).</p>
 <li><a class="reference internal" href="#sofia.field.transfer.TransferGridGrid.is_commutative"><code class="docutils literal notranslate"><span class="pre">TransferGridGrid.is_commutative</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferGridParticle"><code class="docutils literal notranslate"><span class="pre">TransferGridParticle</span></code></a><ul>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferGridParticle.lower"><code class="docutils literal notranslate"><span class="pre">TransferGridParticle.lower()</span></code></a></li>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferGridParticle.default_assumptions"><code class="docutils literal notranslate"><span class="pre">TransferGridParticle.default_assumptions</span></code></a></li>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferGridParticle.is_commutative"><code class="docutils literal notranslate"><span class="pre">TransferGridParticle.is_commutative</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#sofia.field.transfer.TransferGridScalar"><code class="docutils literal notranslate"><span class="pre">TransferGridScalar</span></code></a><ul>
 <li><a class="reference internal" href="#sofia.field.transfer.TransferGridScalar.default_assumptions"><code class="docutils literal notranslate"><span class="pre">TransferGridScalar.default_assumptions</span></code></a></li>
 <li><a class="reference internal" href="#sofia.field.transfer.TransferGridScalar.is_commutative"><code class="docutils literal notranslate"><span class="pre">TransferGridScalar.is_commutative</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferParticleGrid"><code class="docutils literal notranslate"><span class="pre">TransferParticleGrid</span></code></a><ul>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferParticleGrid.lower"><code class="docutils literal notranslate"><span class="pre">TransferParticleGrid.lower()</span></code></a></li>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferParticleGrid.default_assumptions"><code class="docutils literal notranslate"><span class="pre">TransferParticleGrid.default_assumptions</span></code></a></li>
+<li><a class="reference internal" href="#sofia.field.transfer.TransferParticleGrid.is_commutative"><code class="docutils literal notranslate"><span class="pre">TransferParticleGrid.is_commutative</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#sofia.field.transfer.TransferScalarGrid"><code class="docutils literal notranslate"><span class="pre">TransferScalarGrid</span></code></a><ul>
@@ -625,7 +735,7 @@ domain(s).</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=b7bfce50"></script>
+</div><script src="../_static/documentation_options.js?v=d3701e14"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

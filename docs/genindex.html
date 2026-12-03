@@ -6,7 +6,7 @@
         <link rel="prefetch" href="_static/Black logo thick.png" as="image">
         <link rel="prefetch" href="_static/White logo thick.png" as="image">
 
-    <link rel="shortcut icon" href="_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 --><title>Index - sofia 0.4.8.dev2</title>
+    <link rel="shortcut icon" href="_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 --><title>Index - sofia 0.4.8.dev3</title>
 <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/tabs.css?v=4c969af8" />
@@ -183,7 +183,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="index.html"><div class="brand">sofia 0.4.8.dev2</div></a>
+      <a href="index.html"><div class="brand">sofia 0.4.8.dev3</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -208,7 +208,7 @@
     <img class="sidebar-logo only-dark" src="_static/White logo thick.png" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">sofia 0.4.8.dev2</span>
+  <span class="sidebar-brand-text">sofia 0.4.8.dev3</span>
   
 </a><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -241,6 +241,7 @@
 <li class="toctree-l2 has-children"><a class="reference internal" href="api/sofia.field.html">sofia.field package</a><input aria-label="Toggle navigation of sofia.field package" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l3 has-children"><a class="reference internal" href="api/sofia.field.transfer.html">sofia.field.transfer package</a><input aria-label="Toggle navigation of sofia.field.transfer package" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l4"><a class="reference internal" href="api/sofia.field.transfer.base.html">sofia.field.transfer.base</a></li>
+<li class="toctree-l4"><a class="reference internal" href="api/sofia.field.transfer.particle_grid.html">sofia.field.transfer.particle_grid</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="api/sofia.field.discrete_inverse.html">sofia.field.discrete_inverse</a></li>
@@ -548,11 +549,17 @@
         <ul>
           <li><a href="api/sofia.html#sofia.Field.default_assumptions">(sofia.Field attribute)</a>
 </li>
+          <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.GridScatter.default_assumptions">(sofia.field.transfer.GridScatter attribute)</a>
+</li>
           <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.Transfer.default_assumptions">(sofia.field.transfer.Transfer attribute)</a>
 </li>
           <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridGrid.default_assumptions">(sofia.field.transfer.TransferGridGrid attribute)</a>
 </li>
+          <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridParticle.default_assumptions">(sofia.field.transfer.TransferGridParticle attribute)</a>
+</li>
           <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridScalar.default_assumptions">(sofia.field.transfer.TransferGridScalar attribute)</a>
+</li>
+          <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferParticleGrid.default_assumptions">(sofia.field.transfer.TransferParticleGrid attribute)</a>
 </li>
           <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferScalarGrid.default_assumptions">(sofia.field.transfer.TransferScalarGrid attribute)</a>
 </li>
@@ -1003,6 +1010,12 @@
         </ul></li>
         <li><a href="api/sofia.field.grid_field.html#sofia.field.grid_field.GridFieldLocus">GridFieldLocus (class in sofia.field.grid_field)</a>
 </li>
+        <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.GridScatter">GridScatter (class in sofia.field.transfer)</a>
+
+        <ul>
+          <li><a href="api/sofia.field.transfer.particle_grid.html#sofia.field.transfer.particle_grid.GridScatter">(class in sofia.field.transfer.particle_grid)</a>
+</li>
+        </ul></li>
     </ul></td>
   </tr></table>
 </section>
@@ -1074,7 +1087,11 @@
 </li>
           <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridGrid.is_commutative">(sofia.field.transfer.TransferGridGrid attribute)</a>
 </li>
+          <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridParticle.is_commutative">(sofia.field.transfer.TransferGridParticle attribute)</a>
+</li>
           <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridScalar.is_commutative">(sofia.field.transfer.TransferGridScalar attribute)</a>
+</li>
+          <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferParticleGrid.is_commutative">(sofia.field.transfer.TransferParticleGrid attribute)</a>
 </li>
           <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferScalarGrid.is_commutative">(sofia.field.transfer.TransferScalarGrid attribute)</a>
 </li>
@@ -1137,16 +1154,22 @@
 </li>
         <li><a href="api/sofia.ir.html#sofia.ir.CustomFunctionCall.lhs">lhs (sofia.ir.CustomFunctionCall attribute)</a>
 </li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/sofia.ir.html#sofia.ir.Load">Load (class in sofia.ir)</a>
 
         <ul>
           <li><a href="api/sofia.ir.base.html#sofia.ir.base.Load">(class in sofia.ir.base)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/sofia.field.locus.html#sofia.field.locus.Locus">Locus (class in sofia.field.locus)</a>
 </li>
+        <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridParticle.lower">lower() (sofia.field.transfer.TransferGridParticle method)</a>
+
+        <ul>
+          <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferParticleGrid.lower">(sofia.field.transfer.TransferParticleGrid method)</a>
+</li>
+        </ul></li>
     </ul></td>
   </tr></table>
 </section>
@@ -1226,6 +1249,8 @@
           <li><a href="api/sofia.field.transfer.html#module-sofia.field.transfer">sofia.field.transfer</a>
 </li>
           <li><a href="api/sofia.field.transfer.base.html#module-sofia.field.transfer.base">sofia.field.transfer.base</a>
+</li>
+          <li><a href="api/sofia.field.transfer.particle_grid.html#module-sofia.field.transfer.particle_grid">sofia.field.transfer.particle_grid</a>
 </li>
           <li><a href="api/sofia.geometry.html#module-sofia.geometry">sofia.geometry</a>
 </li>
@@ -1659,6 +1684,13 @@
 </li>
         </ul></li>
         <li>
+    sofia.field.transfer.particle_grid
+
+        <ul>
+          <li><a href="api/sofia.field.transfer.particle_grid.html#module-sofia.field.transfer.particle_grid">module</a>
+</li>
+        </ul></li>
+        <li>
     sofia.geometry
 
         <ul>
@@ -1672,6 +1704,8 @@
           <li><a href="api/sofia.geometry.geometry.html#module-sofia.geometry.geometry">module</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li>
     sofia.ir
 
@@ -1679,8 +1713,6 @@
           <li><a href="api/sofia.ir.html#module-sofia.ir">module</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li>
     sofia.ir.base
 
@@ -1884,6 +1916,10 @@
         </ul></li>
         <li><a href="api/sofia.pde.jacobian.html#sofia.pde.jacobian.Jacobian.to_block_tridiagonal">to_block_tridiagonal() (sofia.pde.jacobian.Jacobian method)</a>
 </li>
+        <li><a href="api/sofia.html#sofia.to_grid">to_grid() (in module sofia)</a>
+</li>
+        <li><a href="api/sofia.html#sofia.to_particles">to_particles() (in module sofia)</a>
+</li>
         <li><a href="api/sofia.html#sofia.GridField.to_staggered_origin">to_staggered_origin() (sofia.GridField method)</a>
 </li>
         <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.Transfer">Transfer (class in sofia.field.transfer)</a>
@@ -1900,10 +1936,24 @@
           <li><a href="api/sofia.field.transfer.base.html#sofia.field.transfer.base.TransferGridGrid">(class in sofia.field.transfer.base)</a>
 </li>
         </ul></li>
+        <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridParticle">TransferGridParticle (class in sofia.field.transfer)</a>
+
+        <ul>
+          <li><a href="api/sofia.field.transfer.particle_grid.html#sofia.field.transfer.particle_grid.TransferGridParticle">(class in sofia.field.transfer.particle_grid)</a>
+</li>
+        </ul></li>
         <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferGridScalar">TransferGridScalar (class in sofia.field.transfer)</a>
 
         <ul>
           <li><a href="api/sofia.field.transfer.base.html#sofia.field.transfer.base.TransferGridScalar">(class in sofia.field.transfer.base)</a>
+</li>
+        </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferParticleGrid">TransferParticleGrid (class in sofia.field.transfer)</a>
+
+        <ul>
+          <li><a href="api/sofia.field.transfer.particle_grid.html#sofia.field.transfer.particle_grid.TransferParticleGrid">(class in sofia.field.transfer.particle_grid)</a>
 </li>
         </ul></li>
         <li><a href="api/sofia.field.transfer.html#sofia.field.transfer.TransferScalarGrid">TransferScalarGrid (class in sofia.field.transfer)</a>
@@ -1912,8 +1962,6 @@
           <li><a href="api/sofia.field.transfer.base.html#sofia.field.transfer.base.TransferScalarGrid">(class in sofia.field.transfer.base)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="api/sofia.ir.base.html#sofia.ir.base.For.transform">transform() (sofia.ir.base.For method)</a>
 
         <ul>
@@ -2124,7 +2172,7 @@
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=b7bfce50"></script>
+</div><script src="_static/documentation_options.js?v=d3701e14"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
