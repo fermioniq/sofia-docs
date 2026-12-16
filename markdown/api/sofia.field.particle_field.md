@@ -1,10 +1,16 @@
 # sofia.field.particle_field
 
-### *class* sofia.field.particle_field.ParticleField(name: str, domain: [ParticleDomain](sofia.domain.particle_domain.md#sofia.domain.particle_domain.ParticleDomain))
+### *class* sofia.field.particle_field.ParticleField(name: str, domain: [ParticleDomain](sofia.domain.particle_domain.md#sofia.domain.particle_domain.ParticleDomain), dtype: np.typing.DTypeLike | Str | None = None)
 
 Bases: [`Field`](sofia.field.field.md#sofia.field.field.Field)
 
 Symbolic field living on a ParticleDomain.
+
+* **Parameters:**
+  * **name** – Name of the field, used for its symbolic and generated-code names.
+  * **domain** – The `ParticleDomain` the field is defined on.
+  * **dtype** – Data type of the field values, e.g. `np.int32` for particle-cell maps.
+    Defaults to the globally-set float precision.
 
 ### *class* sofia.field.particle_field.IndexedParticleField(base, \*args, \*\*kw_args)
 

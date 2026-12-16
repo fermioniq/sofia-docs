@@ -4,7 +4,7 @@
 
 Bases: `Indexed`
 
-### *class* sofia.field.grid_field.GridField(name: str, domain: [Grid](sofia.domain.grid.md#sofia.domain.grid.Grid), staggered: [Staggered](sofia.field.staggered.md#sofia.field.staggered.Staggered) = Center, discretisation_order: int = 0, axes: Tuple | tuple[Symbol | int, ...] | None = None, \_shifts: Tuple | tuple[Symbol | float | int, ...] | None = None)
+### *class* sofia.field.grid_field.GridField(name: str, domain: [Grid](sofia.domain.grid.md#sofia.domain.grid.Grid), staggered: [Staggered](sofia.field.staggered.md#sofia.field.staggered.Staggered) = Center, discretisation_order: int = 0, axes: Tuple | tuple[Symbol | int, ...] | None = None, \_shifts: Tuple | tuple[Symbol | float | int, ...] | None = None, dtype: np.typing.DTypeLike | Str | None = None)
 
 Bases: [`Field`](sofia.field.field.md#sofia.field.field.Field)
 
@@ -26,6 +26,8 @@ its natural location.
   * **axes** – Grid axes the field varies along, given as indices or coordinates. Defaults
     to all of them. Passing a subset gives a field of lower dimensionality than
     the grid; passing `()` gives a scalar.
+  * **dtype** – Dtype of the field values, e.g. `np.int32`. Defaults to the globally-set
+    float precision.
 
 ### Examples
 
@@ -73,7 +75,7 @@ Bases: [`Locus`](sofia.field.locus.md#sofia.field.locus.Locus)
 
 Tuple of (half-)integer shifts.
 
-### *class* sofia.field.grid_field.PeriodicCoordField(name: str, domain: [Grid](sofia.domain.grid.md#sofia.domain.grid.Grid), period: Expr, staggered: [Staggered](sofia.field.staggered.md#sofia.field.staggered.Staggered) = Center, discretisation_order: int = 0, axes: Tuple | tuple[Symbol | int, ...] | None = None, \_shifts: Tuple | tuple[Symbol | float | int, ...] | None = None)
+### *class* sofia.field.grid_field.PeriodicCoordField(name: str, domain: [Grid](sofia.domain.grid.md#sofia.domain.grid.Grid), period: Expr, staggered: [Staggered](sofia.field.staggered.md#sofia.field.staggered.Staggered) = Center, discretisation_order: int = 0, axes: Tuple | tuple[Symbol | int, ...] | None = None, \_shifts: Tuple | tuple[Symbol | float | int, ...] | None = None, dtype: np.typing.DTypeLike | Str | None = None)
 
 Bases: [`GridField`](#sofia.field.grid_field.GridField)
 
@@ -99,3 +101,4 @@ as the circumference of the target circle.
   * **staggered** – As in `GridField`. `axes` must select exactly one periodic axis.
   * **discretisation_order** – As in `GridField`. `axes` must select exactly one periodic axis.
   * **axes** – As in `GridField`. `axes` must select exactly one periodic axis.
+  * **dtype** – As in `GridField`. `axes` must select exactly one periodic axis.

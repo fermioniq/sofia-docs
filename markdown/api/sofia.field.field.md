@@ -1,6 +1,6 @@
 # sofia.field.field
 
-### *class* sofia.field.field.Field(name, domain, \*args, \*\*kwargs)
+### *class* sofia.field.field.Field(name, domain, \*args, dtype=None, \*\*kwargs)
 
 Bases: `Expr`
 

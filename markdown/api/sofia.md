@@ -364,7 +364,7 @@ Return a sum over the outer products of the unit vectors with themselves.
 
 #### default_assumptions *= {}*
 
-### *class* sofia.Field(name, domain, \*args, \*\*kwargs)
+### *class* sofia.Field(name, domain, \*args, dtype=None, \*\*kwargs)
 
 Bases: `Expr`
 
@@ -505,7 +505,7 @@ Return the value each component field gets when other is assigned.
 
 #### default_assumptions *= {'commutative': True}*
 
-### *class* sofia.GridField(name: str, domain: [Grid](sofia.domain.grid.md#sofia.domain.grid.Grid), staggered: [Staggered](sofia.field.staggered.md#sofia.field.staggered.Staggered) = Center, discretisation_order: int = 0, axes: Tuple | tuple[Symbol | int, ...] | None = None, \_shifts: Tuple | tuple[Symbol | float | int, ...] | None = None)
+### *class* sofia.GridField(name: str, domain: [Grid](sofia.domain.grid.md#sofia.domain.grid.Grid), staggered: [Staggered](sofia.field.staggered.md#sofia.field.staggered.Staggered) = Center, discretisation_order: int = 0, axes: Tuple | tuple[Symbol | int, ...] | None = None, \_shifts: Tuple | tuple[Symbol | float | int, ...] | None = None, dtype: np.typing.DTypeLike | Str | None = None)
 
 Bases: [`Field`](sofia.field.field.md#sofia.field.field.Field)
 
@@ -527,6 +527,8 @@ its natural location.
   * **axes** – Grid axes the field varies along, given as indices or coordinates. Defaults
     to all of them. Passing a subset gives a field of lower dimensionality than
     the grid; passing `()` gives a scalar.
+  * **dtype** – Dtype of the field values, e.g. `np.int32`. Defaults to the globally-set
+    float precision.
 
 ### Examples
 
@@ -773,11 +775,17 @@ Return substitutions corresponding to the concrete numbers of the domain.
 
 #### default_assumptions *= {}*
 
-### *class* sofia.ParticleField(name: str, domain: [ParticleDomain](sofia.domain.particle_domain.md#sofia.domain.particle_domain.ParticleDomain))
+### *class* sofia.ParticleField(name: str, domain: [ParticleDomain](sofia.domain.particle_domain.md#sofia.domain.particle_domain.ParticleDomain), dtype: np.typing.DTypeLike | Str | None = None)
 
 Bases: [`Field`](sofia.field.field.md#sofia.field.field.Field)
 
 Symbolic field living on a ParticleDomain.
+
+* **Parameters:**
+  * **name** – Name of the field, used for its symbolic and generated-code names.
+  * **domain** – The `ParticleDomain` the field is defined on.
+  * **dtype** – Data type of the field values, e.g. `np.int32` for particle-cell maps.
+    Defaults to the globally-set float precision.
 
 #### indexify()
 
@@ -797,8 +805,11 @@ returned instead.
 
 * **Parameters:**
   * **name** – Identifier the generated code declares this scalar under.
-  * **dtype** – Data type. By default it is the backend’s float dtype.
-  * **assumptions** – Sympy assumptions, restricted to `SUPPORTED_ASSUMPTIONS`.
+  * **dtype** – Data type. By default it is `int32` if `integer=True`, else the
+    globally-set float precision, also when that changes later. An integer
+    dtype implies `integer=True`.
+  * **assumptions** – Sympy assumptions, restricted to `SUPPORTED_ASSUMPTIONS`. `integer`
+    has to agree with `dtype`.
 
 #### is_commutative *= True*
 
