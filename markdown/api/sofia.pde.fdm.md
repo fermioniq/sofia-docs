@@ -241,19 +241,12 @@ This can be overridden by specifying `upwind_discretisation_order`.
 
 ```pycon
 >>> diff_upwind(u, G.x)
-Piecewise(
-    (Derivative(u, x, side='forward', discretisation_order=2), u < -1e-6),
-    (Derivative(u, x, side='backward', discretisation_order=2), u > 1e-6),
-    (Derivative(u, x, side='center', discretisation_order=2), True)
+Piecewise((Derivative(u, global.x, side=forward, discretisation_order=2), u < -1.0e-6), (Derivative(u, global.x, side=backward, discretisation_order=2), u > 1.0e-6), (Derivative(u, global.x, discretisation_order=2), True))
 ```
 
 ```pycon
 >>> diff_upwind(u, G.x, discretisation_order=4, upwind_discretisation_order=2)
-Piecewise(
-    (Derivative(u, x, side='forward', discretisation_order=2), u < -1e-6),
-    (Derivative(u, x, side='backward', discretisation_order=2), u > 1e-6),
-    (Derivative(u, x, side='center', discretisation_order=4), True)
-)
+Piecewise((Derivative(u, global.x, side=forward, discretisation_order=2), u < -1.0e-6), (Derivative(u, global.x, side=backward, discretisation_order=2), u > 1.0e-6), (Derivative(u, global.x, discretisation_order=4), True))
 ```
 
 ### sofia.pde.fdm.discretise(expr, lhs=None)

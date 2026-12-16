@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/White logo thick.png" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Automatic Discretisation - sofia 0.4.9.dev1</title>
+        <title>Automatic Discretisation - sofia 0.4.10.dev1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -185,7 +185,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">sofia 0.4.9.dev1</div></a>
+      <a href="../index.html"><div class="brand">sofia 0.4.10.dev1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -210,7 +210,7 @@
     <img class="sidebar-logo only-dark" src="../_static/White logo thick.png" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">sofia 0.4.9.dev1</span>
+  <span class="sidebar-brand-text">sofia 0.4.10.dev1</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -230,6 +230,7 @@
 <li class="toctree-l2"><a class="reference internal" href="boundary_conditions.html">Boundary Conditions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="build_solver.html">Running a Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="writing_ir.html">Writing IR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="particles.html">Particles</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -378,71 +379,81 @@ the <code class="docutils literal notranslate"><span class="pre">discretisation_
 </pre></div>
 </div>
 <p><strong>Field indexing</strong> — on a centered field, <code class="docutils literal notranslate"><span class="pre">fix</span></code> simply adds array indices:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">u</span><span class="p">)</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
 <span class="go">u[i, j]</span>
 </pre></div>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">fix</span></code> takes a bare expression or an assignment. A bare expression is evaluated
+at the cell centre, and an assignment at the location of its left-hand side:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">w</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">domain</span><span class="o">=</span><span class="n">G</span><span class="p">,</span> <span class="n">staggered</span><span class="o">=</span><span class="n">Staggered</span><span class="o">.</span><span class="n">XFACE</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+<span class="go">v[i - 1, j]/2 + v[i, j]/2</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">w</span> <span class="o">&lt;&lt;</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">rhs</span>
+<span class="go">v[i, j]</span>
+</pre></div>
+</div>
+<p>The examples below use bare expressions.</p>
 <p><strong>Interpolation</strong> — on a staggered field, the centered evaluation point does
 not coincide with a stored value of <code class="docutils literal notranslate"><span class="pre">v</span></code>, so interpolation is inserted:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
 <span class="go">v[i - 1, j]/2 + v[i, j]/2</span>
 </pre></div>
 </div>
 <p>Already-indexed fields are left unchanged, since they refer directly to
 array elements:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">,</span> <span class="n">j</span><span class="p">])</span>
 <span class="go">v[i, j]</span>
 </pre></div>
 </div>
 <p><strong>Derivative discretisation</strong> — symbolic derivatives are replaced by
 finite-difference stencils. A second-order central difference:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">))</span>
 <span class="go">u[i + 1, j]/(2*G.dx) - u[i - 1, j]/(2*G.dx)</span>
 </pre></div>
 </div>
 <p>A second derivative:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="go">u[i + 1, j]/G.dx**2 + u[i - 1, j]/G.dx**2 - 2*u[i, j]/G.dx**2</span>
 </pre></div>
 </div>
 <p><strong>Overriding the grid discretisation order</strong> — a fourth-order stencil on a
 second-order grid:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
 <span class="go">2*u[i + 1, j]/(3*G.dx) - u[i + 2, j]/(12*G.dx) - 2*u[i - 1, j]/(3*G.dx) + u[i - 2, j]/(12*G.dx)</span>
 </pre></div>
 </div>
 <p><strong>Stencil direction</strong> — forward and backward differences:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"forward"</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"forward"</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">u[i + 1, j]/G.dx - u[i, j]/G.dx</span>
 
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"backward"</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"backward"</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">-u[i - 1, j]/G.dx + u[i, j]/G.dx</span>
 
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"forward"</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"forward"</span><span class="p">,</span> <span class="n">discretisation_order</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">2*u[i + 1, j]/G.dx - u[i + 2, j]/(2*G.dx) - 3*u[i, j]/(2*G.dx)</span>
 </pre></div>
 </div>
 <p><strong>Staggered derivatives</strong> — derivatives of staggered fields automatically
 account for the field’s position on the grid:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">))</span>
 <span class="go">-v[i - 1, j]/G.dx + v[i, j]/G.dx</span>
 </pre></div>
 </div>
 <p><strong>Field offsets</strong> — half-integer shifts introduced by <code class="docutils literal notranslate"><span class="pre">.s()</span></code> are
 resolved by interpolation:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">u</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="go">u[i + 1, j]/2 + u[i, j]/2</span>
 
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">v</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>  <span class="c1"># v is staggered, so the shift references a location where v is stored</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">v</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>  <span class="c1"># v is staggered, so the shift references a location where v is stored</span>
 <span class="go">v[i, j]</span>
 
-<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">u</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="o">/</span><span class="mi">2</span><span class="p">))</span>
 <span class="go">u[i + 1, j + 1]/4 + u[i + 1, j]/4 + u[i, j + 1]/4 + u[i, j]/4</span>
 </pre></div>
 </div>
 <p><strong>Combined expressions</strong> — all three steps are applied together. For
 example, a product of differently-staggered fields with a derivative:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">diff</span><span class="p">(</span><span class="n">u</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">))</span><span class="o">.</span><span class="n">rhs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">fix</span><span class="p">(</span><span class="n">diff</span><span class="p">(</span><span class="n">u</span> <span class="o">*</span> <span class="n">v</span><span class="p">,</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">))</span>
 <span class="go">(u[i + 1, j]/(2*G.dx) - u[i - 1, j]/(2*G.dx))*(v[i - 1, j]/2 + v[i, j]/2) + (-v[i - 1, j]/G.dx + v[i, j]/G.dx)*u[i, j]</span>
 </pre></div>
 </div>
@@ -519,7 +530,7 @@ example, a product of differently-staggered fields with a derivative:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0aaa8652"></script>
+</div><script src="../_static/documentation_options.js?v=baeeb016"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

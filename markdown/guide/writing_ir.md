@@ -74,6 +74,29 @@ ir.For(
 - `length`: number of iterations.
 - `body`: statement or block executed on each iteration.
 
+[`ir.While`](../api/sofia.ir.md#sofia.ir.While) repeats its body for as long as a condition
+holds. The condition is checked before each iteration, so the body never runs if it
+is false at the start:
+
+```python
+threshold = Scalar("threshold")
+n_iter = Scalar("n_iter", dtype=int)
+
+ir.While(
+    Norm(u) > threshold,
+    body=ir.CodeBlock(u << u / 2),
+    max_iter=1000,
+    n_iter=n_iter,
+)
+```
+
+- `condition`: boolean expression of scalars and reduced fields, such as
+  [`Norm`](../api/sofia.field.reductions.md#sofia.field.reductions.Norm). A bare field is not allowed,
+  since the condition has to be a single value.
+- `body`: statement or block executed on each iteration.
+- `max_iter`: optional cap on the number of iterations.
+- `n_iter`: optional integer `Scalar` that receives the number of iterations run.
+
 ### Inputs
 
 Optional inputs can be declared using `codegen.ir.Inputs`, which is useful for passing arrays as initial fields:

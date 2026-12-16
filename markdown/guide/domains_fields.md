@@ -5,9 +5,11 @@ describes the set of points where values live, and a *field*, which assigns
 symbolic values to those points. A [`Domain`](../api/sofia.domain.domain.md#sofia.domain.domain.Domain) is
 the general interface; [`Grid`](../api/sofia.domain.grid.md#sofia.domain.grid.Grid) is the
 implementation for structured meshes and is the subject of most of
-this page. Other domain types (particle sets) will follow, and fields are
-specialised to match: a [`GridField`](../api/sofia.field.grid_field.md#sofia.field.grid_field.GridField) is a field
-that lives on a [`Grid`](../api/sofia.domain.grid.md#sofia.domain.grid.Grid).
+this page. The other domain type is a particle set,
+[`ParticleDomain`](../api/sofia.domain.particle_domain.md#sofia.domain.particle_domain.ParticleDomain), described in
+[Particles](particles.md#particles). Fields are specialised to match: a
+[`GridField`](../api/sofia.field.grid_field.md#sofia.field.grid_field.GridField) is a field that lives on a
+[`Grid`](../api/sofia.domain.grid.md#sofia.domain.grid.Grid).
 
 ## Grids
 
@@ -86,11 +88,10 @@ The result of the transformations propagates through the program, and can be see
 ```python
 >>> from sofia import Grid, Field
 
-The inverse is not unique, so a warning is shown with the possible
-choices of inverse transformations.
-The first option is chosen by default
+Solving x = ξ² for ξ gives two inverses, ξ = -√x and ξ = √x, so a
+warning is raised and the first one, -√x, is used. Pass
+``transformations_inverse`` to choose the other.
 >>> G = Grid(ndim=2, transformations=(lambda x: x**2, lambda y: y))
-[{_x1: -sqrt(_x), _x2: _y, _x3: _z}, {_x1: sqrt(_x), _x2: _y, _x3: _z}]
 
 >>> G.physical_coordinates
 (G.x**2, G.y)

@@ -853,6 +853,7 @@ a tuple for better type support.
 ### Examples
 
 ```pycon
+>>> from sofia import Grid
 >>> (u,) = fields("u", domain=Grid(ndim=1))
 >>> v, w = fields("v w", domain=Grid(ndim=2))
 ```

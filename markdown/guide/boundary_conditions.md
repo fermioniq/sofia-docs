@@ -71,7 +71,7 @@ per-dimension specifications is given, one per dimension:
 >>> specs = {G: dict(shape=6, extent=(0.0, 1.0))}
 >>> a = Field('a', G, Staggered.CENTER)
 >>> eval_expr(a << G.x, specs).round(2)
-Array([0.  , 0.17, 0.33, 0.5 , 0.67, 0.83], dtype=float64)
+array([0.  , 0.17, 0.33, 0.5 , 0.67, 0.83])
 
 # Spacing is simply L/N, to make sure the domain is periodic
 # and the last field value lands on -dx from the boundary
@@ -88,7 +88,7 @@ G.Lx/G.Nx
 >>> specs = {G: dict(shape=6, extent=(0.0, 1.0))}
 >>> a = Field('a', G, Staggered.CENTER)
 >>> eval_expr(a << G.x, specs).round(2)
-Array([-0.33,  0.  ,  0.33,  0.67,  1.  ,  1.33], dtype=float64)
+array([-0.33,  0.  ,  0.33,  0.67,  1.  ,  1.33])
 
 # The default non-periodic spacing would be L/(N-1) to make the
 # the right boundary coincide with the last field value, but now
@@ -106,7 +106,7 @@ G.Lx/(G.Nx - 3)
 >>> specs = {G: dict(shape=6, extent=(0.0, 1.0))}
 >>> a = Field('a', G, Staggered.CENTER)
 >>> eval_expr(a << G.x, specs).round(2)
-Array([-0.29,  0.  ,  0.29,  0.57,  0.86,  1.14], dtype=float64)
+array([-0.29,  0.  ,  0.29,  0.57,  0.86,  1.14])
 >>> G.dx.doit()
 G.Lx/(G.Nx - 2.5)
 ```

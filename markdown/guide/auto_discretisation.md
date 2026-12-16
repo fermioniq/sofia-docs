@@ -59,15 +59,28 @@ the `discretisation_order` of the `Field`, and finally the
 **Field indexing** — on a centered field, `fix` simply adds array indices:
 
 ```python
->>> fix(u << u).rhs
+>>> fix(u)
 u[i, j]
 ```
+
+`fix` takes a bare expression or an assignment. A bare expression is evaluated
+at the cell centre, and an assignment at the location of its left-hand side:
+
+```python
+>>> w = Field("w", domain=G, staggered=Staggered.XFACE)
+>>> fix(v)
+v[i - 1, j]/2 + v[i, j]/2
+>>> fix(w << v).rhs
+v[i, j]
+```
+
+The examples below use bare expressions.
 
 **Interpolation** — on a staggered field, the centered evaluation point does
 not coincide with a stored value of `v`, so interpolation is inserted:
 
 ```python
->>> fix(u << v).rhs
+>>> fix(v)
 v[i - 1, j]/2 + v[i, j]/2
 ```
 
@@ -75,7 +88,7 @@ Already-indexed fields are left unchanged, since they refer directly to
 array elements:
 
 ```python
->>> fix(u << v[i, j]).rhs
+>>> fix(v[i, j])
 v[i, j]
 ```
 
@@ -83,14 +96,14 @@ v[i, j]
 finite-difference stencils. A second-order central difference:
 
 ```python
->>> fix(u << diff(u, G.x)).rhs
+>>> fix(diff(u, G.x))
 u[i + 1, j]/(2*G.dx) - u[i - 1, j]/(2*G.dx)
 ```
 
 A second derivative:
 
 ```python
->>> fix(u << diff(u, G.x, 2)).rhs
+>>> fix(diff(u, G.x, 2))
 u[i + 1, j]/G.dx**2 + u[i - 1, j]/G.dx**2 - 2*u[i, j]/G.dx**2
 ```
 
@@ -98,20 +111,20 @@ u[i + 1, j]/G.dx**2 + u[i - 1, j]/G.dx**2 - 2*u[i, j]/G.dx**2
 second-order grid:
 
 ```python
->>> fix(u << diff(u, G.x, discretisation_order=4)).rhs
+>>> fix(diff(u, G.x, discretisation_order=4))
 2*u[i + 1, j]/(3*G.dx) - u[i + 2, j]/(12*G.dx) - 2*u[i - 1, j]/(3*G.dx) + u[i - 2, j]/(12*G.dx)
 ```
 
 **Stencil direction** — forward and backward differences:
 
 ```python
->>> fix(u << diff(u, G.x, side="forward", discretisation_order=1)).rhs
+>>> fix(diff(u, G.x, side="forward", discretisation_order=1))
 u[i + 1, j]/G.dx - u[i, j]/G.dx
 
->>> fix(u << diff(u, G.x, side="backward", discretisation_order=1)).rhs
+>>> fix(diff(u, G.x, side="backward", discretisation_order=1))
 -u[i - 1, j]/G.dx + u[i, j]/G.dx
 
->>> fix(u << diff(u, G.x, side="forward", discretisation_order=2)).rhs
+>>> fix(diff(u, G.x, side="forward", discretisation_order=2))
 2*u[i + 1, j]/G.dx - u[i + 2, j]/(2*G.dx) - 3*u[i, j]/(2*G.dx)
 ```
 
@@ -119,7 +132,7 @@ u[i + 1, j]/G.dx - u[i, j]/G.dx
 account for the field’s position on the grid:
 
 ```python
->>> fix(u << diff(v, G.x)).rhs
+>>> fix(diff(v, G.x))
 -v[i - 1, j]/G.dx + v[i, j]/G.dx
 ```
 
@@ -127,13 +140,13 @@ account for the field’s position on the grid:
 resolved by interpolation:
 
 ```python
->>> fix(u << u.s(1/2, 0)).rhs
+>>> fix(u.s(1/2, 0))
 u[i + 1, j]/2 + u[i, j]/2
 
->>> fix(u << v.s(1/2, 0)).rhs  # v is staggered, so the shift references a location where v is stored
+>>> fix(v.s(1/2, 0))  # v is staggered, so the shift references a location where v is stored
 v[i, j]
 
->>> fix(u << u.s(1/2, 1/2)).rhs
+>>> fix(u.s(1/2, 1/2))
 u[i + 1, j + 1]/4 + u[i + 1, j]/4 + u[i, j + 1]/4 + u[i, j]/4
 ```
 
@@ -141,6 +154,6 @@ u[i + 1, j + 1]/4 + u[i + 1, j]/4 + u[i, j + 1]/4 + u[i, j]/4
 example, a product of differently-staggered fields with a derivative:
 
 ```python
->>> fix(u << diff(u * v, G.x)).rhs
+>>> fix(diff(u * v, G.x))
 (u[i + 1, j]/(2*G.dx) - u[i - 1, j]/(2*G.dx))*(v[i - 1, j]/2 + v[i, j]/2) + (-v[i - 1, j]/G.dx + v[i, j]/G.dx)*u[i, j]
 ```

@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/White logo thick.png" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Boundary Conditions - sofia 0.4.9.dev1</title>
+        <title>Boundary Conditions - sofia 0.4.10.dev1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -185,7 +185,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">sofia 0.4.9.dev1</div></a>
+      <a href="../index.html"><div class="brand">sofia 0.4.10.dev1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -210,7 +210,7 @@
     <img class="sidebar-logo only-dark" src="../_static/White logo thick.png" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">sofia 0.4.9.dev1</span>
+  <span class="sidebar-brand-text">sofia 0.4.10.dev1</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -230,6 +230,7 @@
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Boundary Conditions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="build_solver.html">Running a Simulation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="writing_ir.html">Writing IR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="particles.html">Particles</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -389,7 +390,7 @@ per-dimension specifications is given, one per dimension:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">specs</span> <span class="o">=</span> <span class="p">{</span><span class="n">G</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">Staggered</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eval_expr</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">specs</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">Array([0.  , 0.17, 0.33, 0.5 , 0.67, 0.83], dtype=float64)</span>
+<span class="go">array([0.  , 0.17, 0.33, 0.5 , 0.67, 0.83])</span>
 
 <span class="go"># Spacing is simply L/N, to make sure the domain is periodic</span>
 <span class="go"># and the last field value lands on -dx from the boundary</span>
@@ -406,7 +407,7 @@ per-dimension specifications is given, one per dimension:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">specs</span> <span class="o">=</span> <span class="p">{</span><span class="n">G</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">Staggered</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eval_expr</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">specs</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">Array([-0.33,  0.  ,  0.33,  0.67,  1.  ,  1.33], dtype=float64)</span>
+<span class="go">array([-0.33,  0.  ,  0.33,  0.67,  1.  ,  1.33])</span>
 
 <span class="go"># The default non-periodic spacing would be L/(N-1) to make the</span>
 <span class="go"># the right boundary coincide with the last field value, but now</span>
@@ -424,14 +425,14 @@ per-dimension specifications is given, one per dimension:</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">specs</span> <span class="o">=</span> <span class="p">{</span><span class="n">G</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))}</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span> <span class="o">=</span> <span class="n">Field</span><span class="p">(</span><span class="s1">'a'</span><span class="p">,</span> <span class="n">G</span><span class="p">,</span> <span class="n">Staggered</span><span class="o">.</span><span class="n">CENTER</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">eval_expr</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;&lt;</span> <span class="n">G</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">specs</span><span class="p">)</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
-<span class="go">Array([-0.29,  0.  ,  0.29,  0.57,  0.86,  1.14], dtype=float64)</span>
+<span class="go">array([-0.29,  0.  ,  0.29,  0.57,  0.86,  1.14])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">G</span><span class="o">.</span><span class="n">dx</span><span class="o">.</span><span class="n">doit</span><span class="p">()</span>
 <span class="go">G.Lx/(G.Nx - 2.5)</span>
 </pre></div>
 </div>
-<div class="table-wrapper colwidths-given docutils container" id="id3">
-<table class="docutils align-default" id="id3">
-<caption><span class="caption-text">Boundary locations (<code class="docutils literal notranslate"><span class="pre">Staggered.CENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">extent=(x0,</span> <span class="pre">x1)</span></code>)</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
+<div class="table-wrapper colwidths-given docutils container" id="id2">
+<table class="docutils align-default" id="id2">
+<caption><span class="caption-text">Boundary locations (<code class="docutils literal notranslate"><span class="pre">Staggered.CENTER</span></code>, <code class="docutils literal notranslate"><span class="pre">extent=(x0,</span> <span class="pre">x1)</span></code>)</span><a class="headerlink" href="#id2" title="Link to this table">¶</a></caption>
 <colgroup>
 <col style="width: 14.6%" />
 <col style="width: 14.6%" />
@@ -532,11 +533,12 @@ can be used:</p>
 <a class="only-light reference internal image-reference" href="../_images/draw_grid_boundaries_end.png"><img alt="Grid boundary settings (end edge)" class="only-light" height="583" src="../_images/draw_grid_boundaries_end.png" width="1990" />
 </a>
 </figure>
-<figure class="align-default" id="id4">
+<figure class="align-default" id="id3">
 <a class="only-dark reference internal image-reference" href="../_images/draw_grid_boundaries_end_dark.png"><img alt="Grid boundary settings (end edge)" class="only-dark" height="583" src="../_images/draw_grid_boundaries_end_dark.png" width="1990" />
 </a>
 <figcaption>
-<p><span class="caption-text">A 1D grid with 2 ghost cells and boundaries set to 0.25 and 0.5 for the left and right, respectively.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
+<p><span class="caption-text">A 1D grid with boundaries 1.25 nodes in from the start and 1.5 nodes in from
+the end, leaving two ghost nodes at each end.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </figcaption>
 </figure>
 </section>
@@ -699,7 +701,7 @@ conditions can be specified using dicts of type <code class="xref py py-class do
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0aaa8652"></script>
+</div><script src="../_static/documentation_options.js?v=baeeb016"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

@@ -206,8 +206,16 @@ only replaced if `overwrite=True`:
 ### Choosing a backend
 
 Both functions accept a `kernel_backend` argument, selecting the target for the
-generated kernels. The default, `"auto"`, picks a backend based on what is
-available in the environment.
+generated kernels:
+
+- `"backend"`: array code on `sofia.backend`, which is NumPy by default and
+  JAX when the `SOFIA_BACKEND` environment variable is `"jax"`.
+- `"warp"`: [NVIDIA Warp](https://nvidia.github.io/warp/) kernels.
+- `"auto"` (default): array code as for `"backend"`, with the parts it cannot
+  express, such as signed distance functions and neighbour sums, computed in Warp
+  kernels.
+
+If the chosen target cannot handle an expression, Sofia falls back to another one.
 
 ### Evaluating a single expression
 

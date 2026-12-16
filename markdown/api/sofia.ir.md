@@ -158,7 +158,7 @@ as an argument to another IR statement such as BatchedScan.
 ... )
 ```
 
-Repeat the above code block 5 times, assigning output to `us`:
+Repeat the above code block 5 times, returning `u`:
 
 ```pycon
 >>> scan = ir.CodeBlock(
@@ -174,9 +174,9 @@ Repeat the above code block 5 times, assigning output to `us`:
 ```pycon
 >>> N = 10
 >>> u = v = np.arange(N)
->>> #res = simulate(scan, {G: dict(shape=N)}, u, v) # TODO: fix
->>> #res
-# (array([[270, 259, 298, 377, 466, 535, 544, 503, 422, 331]]), array([[635, 509, 443, 447, 531, 665, 789, 853, 847, 761]]))
+>>> simulate(scan, {G: dict(shape=N)}, u, v)
+Setting target platform = cpu
+array([470., 379., 298., 257., 266., 335., 424., 503., 542., 531.])
 ```
 
 #### default_assumptions *= {}*

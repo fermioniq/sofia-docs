@@ -3,12 +3,12 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="API Reference" href="../api/index.html"><link rel="prev" title="Running a Simulation" href="build_solver.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Particles" href="particles.html"><link rel="prev" title="Running a Simulation" href="build_solver.html">
         <link rel="prefetch" href="../_static/Black logo thick.png" as="image">
         <link rel="prefetch" href="../_static/White logo thick.png" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>Writing IR - sofia 0.4.9.dev1</title>
+        <title>Writing IR - sofia 0.4.10.dev1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -185,7 +185,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">sofia 0.4.9.dev1</div></a>
+      <a href="../index.html"><div class="brand">sofia 0.4.10.dev1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -210,7 +210,7 @@
     <img class="sidebar-logo only-dark" src="../_static/White logo thick.png" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">sofia 0.4.9.dev1</span>
+  <span class="sidebar-brand-text">sofia 0.4.10.dev1</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -230,6 +230,7 @@
 <li class="toctree-l2"><a class="reference internal" href="boundary_conditions.html">Boundary Conditions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="build_solver.html">Running a Simulation</a></li>
 <li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Writing IR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="particles.html">Particles</a></li>
 </ul>
 </li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../api/index.html">API Reference</a><input aria-label="Toggle navigation of API Reference" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
@@ -387,6 +388,28 @@ carrying field values from one iteration to the next:</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">length</span></code>: number of iterations.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">body</span></code>: statement or block executed on each iteration.</p></li>
 </ul>
+<p><a class="reference internal" href="../api/sofia.ir.html#sofia.ir.While" title="sofia.ir.While"><code class="xref py py-class docutils literal notranslate"><span class="pre">ir.While</span></code></a> repeats its body for as long as a condition
+holds. The condition is checked before each iteration, so the body never runs if it
+is false at the start:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">threshold</span> <span class="o">=</span> <span class="n">Scalar</span><span class="p">(</span><span class="s2">"threshold"</span><span class="p">)</span>
+<span class="n">n_iter</span> <span class="o">=</span> <span class="n">Scalar</span><span class="p">(</span><span class="s2">"n_iter"</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+
+<span class="n">ir</span><span class="o">.</span><span class="n">While</span><span class="p">(</span>
+    <span class="n">Norm</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">threshold</span><span class="p">,</span>
+    <span class="n">body</span><span class="o">=</span><span class="n">ir</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="n">u</span> <span class="o">&lt;&lt;</span> <span class="n">u</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span>
+    <span class="n">max_iter</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span>
+    <span class="n">n_iter</span><span class="o">=</span><span class="n">n_iter</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">condition</span></code>: boolean expression of scalars and reduced fields, such as
+<a class="reference internal" href="../api/sofia.field.reductions.html#sofia.field.reductions.Norm" title="sofia.field.reductions.Norm"><code class="xref py py-class docutils literal notranslate"><span class="pre">Norm</span></code></a>. A bare field is not allowed,
+since the condition has to be a single value.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">body</span></code>: statement or block executed on each iteration.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">max_iter</span></code>: optional cap on the number of iterations.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">n_iter</span></code>: optional integer <code class="docutils literal notranslate"><span class="pre">Scalar</span></code> that receives the number of iterations run.</p></li>
+</ul>
 <section id="inputs">
 <h3>Inputs<a class="headerlink" href="#inputs" title="Link to this heading">¶</a></h3>
 <p>Optional inputs can be declared using <code class="xref py py-class docutils literal notranslate"><span class="pre">codegen.ir.Inputs</span></code>, which is useful for passing arrays as initial fields:</p>
@@ -416,7 +439,7 @@ returns, and is placed outside the loop:</p>
 </section>
 </section>
 <section id="pde-tokens">
-<span id="id3"></span><h2>PDE Tokens<a class="headerlink" href="#pde-tokens" title="Link to this heading">¶</a></h2>
+<span id="id2"></span><h2>PDE Tokens<a class="headerlink" href="#pde-tokens" title="Link to this heading">¶</a></h2>
 <p>Alongside the general constructs above, the IR provides tokens that encode
 specific numerical methods. Each expands into ordinary assignments and blocks when
 the program is processed, so they can be used wherever a statement is expected.</p>
@@ -505,12 +528,12 @@ scale model. Together with the divergence of the viscous stress, this sets up an
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="../api/index.html">
+          <a class="next-page" href="particles.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">API Reference</div>
+                <div class="title">Particles</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -584,7 +607,7 @@ scale model. Together with the divergence of the viscous stress, this sets up an
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0aaa8652"></script>
+</div><script src="../_static/documentation_options.js?v=baeeb016"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
