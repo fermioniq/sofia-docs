@@ -20,9 +20,9 @@
   * [`PrintTime`](sofia.ir.base.md#sofia.ir.base.PrintTime)
   * [`EvalAssignment`](sofia.ir.base.md#sofia.ir.base.EvalAssignment)
   * [`CustomFunctionCall`](sofia.ir.base.md#sofia.ir.base.CustomFunctionCall)
-  * [`SolveCirculant`](sofia.ir.base.md#sofia.ir.base.SolveCirculant)
   * [`SolveSparse`](sofia.ir.base.md#sofia.ir.base.SolveSparse)
   * [`SolveBlockTridiagonal`](sofia.ir.base.md#sofia.ir.base.SolveBlockTridiagonal)
+  * [`SolveCirculant`](sofia.ir.base.md#sofia.ir.base.SolveCirculant)
   * [`Checkpoint`](sofia.ir.base.md#sofia.ir.base.Checkpoint)
   * [`While`](sofia.ir.base.md#sofia.ir.base.While)
     * [`While.transform()`](sofia.ir.base.md#sofia.ir.base.While.transform)
@@ -458,19 +458,15 @@ Bases: [`CustomToken`](sofia.ir.token.md#sofia.ir.token.CustomToken)
 
 A for-loop: repeat a block of code (`body`) a fixed number of times.
 
-The input fields of `body` are carried and output along with its output fields.
-A field that is only ever written inside the body is considered local and not
-carried nor returned.
+The input fields of `body` are carried and returned along with its output fields.
+A field that is only ever written inside the body is considered local and neither
+carried nor returned, unless it is listed in `output_fields`.
 
 * **Parameters:**
   * **length** (*sympy.core.numbers.Integer* *|* *sympy.core.symbol.Symbol*) – Number of iterations.
   * **body** ([*sofia.ir.base.CodeBlock*](sofia.ir.base.md#sofia.ir.base.CodeBlock)) – Loop body.
-  * **output_fields** (*sympy.core.containers.Tuple*) – 
-
-    Fields to report as outputs in addition to the loop carry.
-
-    #### WARNING
-    Not currently supported.
+  * **output_fields** (*sympy.core.containers.Tuple*) – Fields or scalars written in `body` to also return after the loop. Each must
+    be set before the loop.
   * **checkpoint** (*bool*) – If `True` (default), checkpoint the loop body under automatic
     differentiation. See `Checkpoint` for details.
 
@@ -1116,25 +1112,32 @@ token = ir.SolveBlockTridiagonal(d, Jacobian(R, u), -R, axis=0)
 
 ### *class* sofia.ir.SolveCirculant(\*args, \*\*kwargs)
 
-Bases: `Token`
+Bases: [`CodegenToken`](sofia.ir.token.md#sofia.ir.token.CodegenToken)
 
-Solves a separable linear problem Ax=b with periodic boundary conditions.
+Solves a linear problem Ax=b with periodic boundary conditions.
 
 Each axis should have periodic boundary conditions, since the system is
-solved using Fourier transforms.
+solved using Fourier transforms. `A` must have constant coefficients and a
+symmetric stencil. When `A` maps a constant field to zero, as a Laplacian
+does, the mean of `x` is not determined: it is set to zero, and the mean of
+`b` is ignored. This is decided when the code is built: with a `Scalar`
+coefficient that only makes `A` singular at run time, such as
+`alpha * x - laplacian(x)` with `alpha = 0`, the solution is not finite.
 
 * **Parameters:**
-  * **x** – Field to solve for (must be the same as in the `exprs`).
-  * **expr** – Expression representing the linear operator acting on `x`.
-  * **b** – Right-hand side Field.
+  * **x** (*sympy.core.containers.Tuple*) – The unknown field to solve for. The solution is written to this field.
+  * **exprs** (*sympy.core.containers.Tuple*) – The operator `A`, as one expression linear in `x`.
+  * **b** (*sympy.core.containers.Tuple*) – The right-hand side.
 
-#### x
+#### x *: Tuple*
 
-#### expr
+#### exprs *: Tuple*
 
-#### b
+#### b *: Tuple*
 
 #### default_assumptions *= {}*
+
+#### defaults *= {}*
 
 ### *class* sofia.ir.SolveSparse(\*args, \*\*kwargs)
 
@@ -1356,7 +1359,7 @@ Computes near-wall friction velocity u_tau.
   * **y_plus** – The symbol used for `y+` inside `wall_fn`.
     (will refactor into sp.Lambda later)
   * **query** – Field that will store u_tau.
-  * **velocities** – The velocity components `(u, v, w)`, overwritten in place.
+  * **velocities** – The velocity components `(u, v, w)`, read to infer `u_tau`.
   * **geometry** – Geometry object.
   * **nu** – Kinematic viscosity.
   * **band** – Reconstruct only where the wall distance is below this.
@@ -1438,7 +1441,8 @@ exits without raising any exception or warning.
 
 The loop returns the inputs of `body` together with everything `condition`
 reads and, when `n_iter` is given, also the number of iterations. A variable
-written only inside the body, and not read by the condition, stays local to it.
+written only inside the body, and not read by the condition, stays local to it,
+unless it is listed in `output_fields`.
 
 * **Parameters:**
   * **condition** (*sympy.core.basic.Basic*) – The loop runs for as long as this holds.
@@ -1448,10 +1452,12 @@ written only inside the body, and not read by the condition, stays local to it.
   * **n_iter** ([*sofia.scalar.scalar.Scalar*](sofia.md#sofia.Scalar) *|* *None*) – Integer `Scalar` where to store the number of iterations run in the loop.
     By default it is `None`, for which the number of iterations is not
     returned.
+  * **output_fields** (*sympy.core.containers.Tuple*) – Fields or scalars written in `body` to also return after the loop. Each must
+    be set before the loop.
 * **Raises:**
   * **ValueError** – If `condition` is not a boolean expression, if `max_iter` is a
         non-positive integer or a symbol assumed to be non-positive, or if `n_iter`
-        appears in `condition` or `body`.
+        appears in `condition`, `body` or `output_fields`.
   * **TypeError** – If `max_iter` is neither an integer nor a symbol, or `n_iter` is not an
         integer `Scalar`.
   * **NotImplementedError** – If `condition` contains fields outside a reduction.
@@ -1498,6 +1504,8 @@ code_ir = ir.CodeBlock(
 
 #### n_iter *: [Scalar](sofia.md#sofia.Scalar) | None*
 
+#### output_fields *: Tuple*
+
 #### transform()
 
 Represent this token in terms of other IR tokens.
@@ -1518,4 +1526,4 @@ Subclasses must override this method.
 
 #### default_assumptions *= {}*
 
-#### defaults *= {'max_iter': None, 'n_iter': None}*
+#### defaults *= {'max_iter': None, 'n_iter': None, 'output_fields': ()}*

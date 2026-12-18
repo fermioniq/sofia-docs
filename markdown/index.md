@@ -5,7 +5,7 @@ contain the root `toctree` directive. -->
 
 # Sofia
 
-– Version 0.4.10.dev5+ad87007 –
+– Version 0.4.11.dev1+939a65a –
 
 **Sofia** is a symbolic compute engine with high-level interface for building partial differential equations solvers.
 

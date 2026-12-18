@@ -195,7 +195,7 @@ Computes near-wall friction velocity u_tau.
   * **y_plus** – The symbol used for `y+` inside `wall_fn`.
     (will refactor into sp.Lambda later)
   * **query** – Field that will store u_tau.
-  * **velocities** – The velocity components `(u, v, w)`, overwritten in place.
+  * **velocities** – The velocity components `(u, v, w)`, read to infer `u_tau`.
   * **geometry** – Geometry object.
   * **nu** – Kinematic viscosity.
   * **band** – Reconstruct only where the wall distance is below this.

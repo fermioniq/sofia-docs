@@ -188,7 +188,7 @@ nodes) to insert the low-level transfer operators this requires.
   expr with the RHS of every EvalAssignment it contains wrapped in
   a bare Transfer.
 * **Return type:**
-  [expr](sofia.ir.md#sofia.ir.SolveCirculant.expr)
+  expr
 
 ### sofia.field.transfer.transfer(expr: \_\_annotationlib_name_1_\_ | CodegenAST, output_field=None)
 

@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/White logo thick.png" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon_dark_bold.png"><!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>sofia.ir package - sofia 0.4.10.dev5</title>
+        <title>sofia.ir package - sofia 0.4.11.dev1</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=4c969af8" />
@@ -185,7 +185,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">sofia 0.4.10.dev5</div></a>
+      <a href="../index.html"><div class="brand">sofia 0.4.11.dev1</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -210,7 +210,7 @@
     <img class="sidebar-logo only-dark" src="../_static/White logo thick.png" alt="Dark Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">sofia 0.4.10.dev5</span>
+  <span class="sidebar-brand-text">sofia 0.4.11.dev1</span>
   
 </a><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
@@ -350,9 +350,9 @@
 <li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.PrintTime"><code class="docutils literal notranslate"><span class="pre">PrintTime</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.EvalAssignment"><code class="docutils literal notranslate"><span class="pre">EvalAssignment</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.CustomFunctionCall"><code class="docutils literal notranslate"><span class="pre">CustomFunctionCall</span></code></a></li>
-<li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.SolveCirculant"><code class="docutils literal notranslate"><span class="pre">SolveCirculant</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.SolveSparse"><code class="docutils literal notranslate"><span class="pre">SolveSparse</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.SolveBlockTridiagonal"><code class="docutils literal notranslate"><span class="pre">SolveBlockTridiagonal</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.SolveCirculant"><code class="docutils literal notranslate"><span class="pre">SolveCirculant</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.Checkpoint"><code class="docutils literal notranslate"><span class="pre">Checkpoint</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.While"><code class="docutils literal notranslate"><span class="pre">While</span></code></a><ul>
 <li class="toctree-l3"><a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.While.transform"><code class="docutils literal notranslate"><span class="pre">While.transform()</span></code></a></li>
@@ -838,20 +838,16 @@ or unless the ‘deep’ hint was set to ‘False’.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.ir.</span></span><span class="sig-name descname"><span class="pre">For</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.For" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="sofia.ir.token.html#sofia.ir.token.CustomToken" title="sofia.ir.token.CustomToken"><code class="xref py py-class docutils literal notranslate"><span class="pre">CustomToken</span></code></a></p>
 <p>A for-loop: repeat a block of code (<code class="docutils literal notranslate"><span class="pre">body</span></code>) a fixed number of times.</p>
-<p>The input fields of <code class="docutils literal notranslate"><span class="pre">body</span></code> are carried and output along with its output fields.
-A field that is only ever written inside the body is considered local and not
-carried nor returned.</p>
+<p>The input fields of <code class="docutils literal notranslate"><span class="pre">body</span></code> are carried and returned along with its output fields.
+A field that is only ever written inside the body is considered local and neither
+carried nor returned, unless it is listed in <code class="docutils literal notranslate"><span class="pre">output_fields</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>length</strong> (<em>sympy.core.numbers.Integer</em><em> | </em><em>sympy.core.symbol.Symbol</em>) – Number of iterations.</p></li>
 <li><p><strong>body</strong> (<a class="reference internal" href="sofia.ir.base.html#sofia.ir.base.CodeBlock" title="sofia.ir.base.CodeBlock"><em>sofia.ir.base.CodeBlock</em></a>) – Loop body.</p></li>
-<li><p><strong>output_fields</strong> (<em>sympy.core.containers.Tuple</em>) – <p>Fields to report as outputs in addition to the loop carry.</p>
-<div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Not currently supported.</p>
-</div>
-</p></li>
+<li><p><strong>output_fields</strong> (<em>sympy.core.containers.Tuple</em>) – Fields or scalars written in <code class="docutils literal notranslate"><span class="pre">body</span></code> to also return after the loop. Each must
+be set before the loop.</p></li>
 <li><p><strong>checkpoint</strong> (<em>bool</em>) – If <code class="docutils literal notranslate"><span class="pre">True</span></code> (default), checkpoint the loop body under automatic
 differentiation. See <code class="docutils literal notranslate"><span class="pre">Checkpoint</span></code> for details.</p></li>
 </ul>
@@ -1671,37 +1667,47 @@ R = -diff(u, G.x, 2) + u**3 - q</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="sofia.ir.SolveCirculant">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">sofia.ir.</span></span><span class="sig-name descname"><span class="pre">SolveCirculant</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.SolveCirculant" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Token</span></code></p>
-<p>Solves a separable linear problem Ax=b with periodic boundary conditions.</p>
+<dd><p>Bases: <a class="reference internal" href="sofia.ir.token.html#sofia.ir.token.CodegenToken" title="sofia.ir.token.CodegenToken"><code class="xref py py-class docutils literal notranslate"><span class="pre">CodegenToken</span></code></a></p>
+<p>Solves a linear problem Ax=b with periodic boundary conditions.</p>
 <p>Each axis should have periodic boundary conditions, since the system is
-solved using Fourier transforms.</p>
+solved using Fourier transforms. <code class="docutils literal notranslate"><span class="pre">A</span></code> must have constant coefficients and a
+symmetric stencil. When <code class="docutils literal notranslate"><span class="pre">A</span></code> maps a constant field to zero, as a Laplacian
+does, the mean of <code class="docutils literal notranslate"><span class="pre">x</span></code> is not determined: it is set to zero, and the mean of
+<code class="docutils literal notranslate"><span class="pre">b</span></code> is ignored. This is decided when the code is built: with a <code class="docutils literal notranslate"><span class="pre">Scalar</span></code>
+coefficient that only makes <code class="docutils literal notranslate"><span class="pre">A</span></code> singular at run time, such as
+<code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">*</span> <span class="pre">x</span> <span class="pre">-</span> <span class="pre">laplacian(x)</span></code> with <code class="docutils literal notranslate"><span class="pre">alpha</span> <span class="pre">=</span> <span class="pre">0</span></code>, the solution is not finite.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>x</strong> – Field to solve for (must be the same as in the <code class="docutils literal notranslate"><span class="pre">exprs</span></code>).</p></li>
-<li><p><strong>expr</strong> – Expression representing the linear operator acting on <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
-<li><p><strong>b</strong> – Right-hand side Field.</p></li>
+<li><p><strong>x</strong> (<em>sympy.core.containers.Tuple</em>) – The unknown field to solve for. The solution is written to this field.</p></li>
+<li><p><strong>exprs</strong> (<em>sympy.core.containers.Tuple</em>) – The operator <code class="docutils literal notranslate"><span class="pre">A</span></code>, as one expression linear in <code class="docutils literal notranslate"><span class="pre">x</span></code>.</p></li>
+<li><p><strong>b</strong> (<em>sympy.core.containers.Tuple</em>) – The right-hand side.</p></li>
 </ul>
 </dd>
 </dl>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sofia.ir.SolveCirculant.x">
-<span class="sig-name descname"><span class="pre">x</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.x" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.x" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="sofia.ir.SolveCirculant.expr">
-<span class="sig-name descname"><span class="pre">expr</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.expr" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="sofia.ir.SolveCirculant.exprs">
+<span class="sig-name descname"><span class="pre">exprs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.exprs" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sofia.ir.SolveCirculant.b">
-<span class="sig-name descname"><span class="pre">b</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.b" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">b</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.b" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sofia.ir.SolveCirculant.default_assumptions">
 <span class="sig-name descname"><span class="pre">default_assumptions</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.default_assumptions" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sofia.ir.SolveCirculant.defaults">
+<span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#sofia.ir.SolveCirculant.defaults" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -1935,7 +1941,7 @@ terms of <code class="docutils literal notranslate"><span class="pre">y_plus</sp
 <li><p><strong>y_plus</strong> – The symbol used for <code class="docutils literal notranslate"><span class="pre">y+</span></code> inside <code class="docutils literal notranslate"><span class="pre">wall_fn</span></code>.
 (will refactor into sp.Lambda later)</p></li>
 <li><p><strong>query</strong> – Field that will store u_tau.</p></li>
-<li><p><strong>velocities</strong> – The velocity components <code class="docutils literal notranslate"><span class="pre">(u,</span> <span class="pre">v,</span> <span class="pre">w)</span></code>, overwritten in place.</p></li>
+<li><p><strong>velocities</strong> – The velocity components <code class="docutils literal notranslate"><span class="pre">(u,</span> <span class="pre">v,</span> <span class="pre">w)</span></code>, read to infer <code class="docutils literal notranslate"><span class="pre">u_tau</span></code>.</p></li>
 <li><p><strong>geometry</strong> – <cite>Geometry</cite> object.</p></li>
 <li><p><strong>nu</strong> – Kinematic viscosity.</p></li>
 <li><p><strong>band</strong> – Reconstruct only where the wall distance is below this.</p></li>
@@ -2054,7 +2060,8 @@ reduction is re-evaluated before each check.</p>
 exits without raising any exception or warning.</p>
 <p>The loop returns the inputs of <code class="docutils literal notranslate"><span class="pre">body</span></code> together with everything <code class="docutils literal notranslate"><span class="pre">condition</span></code>
 reads and, when <code class="docutils literal notranslate"><span class="pre">n_iter</span></code> is given, also the number of iterations. A variable
-written only inside the body, and not read by the condition, stays local to it.</p>
+written only inside the body, and not read by the condition, stays local to it,
+unless it is listed in <code class="docutils literal notranslate"><span class="pre">output_fields</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2065,13 +2072,15 @@ the loop runs as long as the condition holds.</p></li>
 <li><p><strong>n_iter</strong> (<a class="reference internal" href="sofia.html#sofia.Scalar" title="sofia.scalar.scalar.Scalar"><em>sofia.scalar.scalar.Scalar</em></a><em> | </em><em>None</em>) – Integer <code class="docutils literal notranslate"><span class="pre">Scalar</span></code> where to store the number of iterations run in the loop.
 By default it is <code class="docutils literal notranslate"><span class="pre">None</span></code>, for which the number of iterations is not
 returned.</p></li>
+<li><p><strong>output_fields</strong> (<em>sympy.core.containers.Tuple</em>) – Fields or scalars written in <code class="docutils literal notranslate"><span class="pre">body</span></code> to also return after the loop. Each must
+be set before the loop.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
 <li><p><strong>ValueError</strong> – If <code class="docutils literal notranslate"><span class="pre">condition</span></code> is not a boolean expression, if <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> is a
     non-positive integer or a symbol assumed to be non-positive, or if <code class="docutils literal notranslate"><span class="pre">n_iter</span></code>
-    appears in <code class="docutils literal notranslate"><span class="pre">condition</span></code> or <code class="docutils literal notranslate"><span class="pre">body</span></code>.</p></li>
+    appears in <code class="docutils literal notranslate"><span class="pre">condition</span></code>, <code class="docutils literal notranslate"><span class="pre">body</span></code> or <code class="docutils literal notranslate"><span class="pre">output_fields</span></code>.</p></li>
 <li><p><strong>TypeError</strong> – If <code class="docutils literal notranslate"><span class="pre">max_iter</span></code> is neither an integer nor a symbol, or <code class="docutils literal notranslate"><span class="pre">n_iter</span></code> is not an
     integer <code class="docutils literal notranslate"><span class="pre">Scalar</span></code>.</p></li>
 <li><p><strong>NotImplementedError</strong> – If <code class="docutils literal notranslate"><span class="pre">condition</span></code> contains fields outside a reduction.</p></li>
@@ -2114,6 +2123,11 @@ ir.Outputs((u, n_iter)),</p>
 <span class="sig-name descname"><span class="pre">n_iter</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="sofia.html#sofia.Scalar" title="sofia.scalar.scalar.Scalar"><span class="pre">Scalar</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#sofia.ir.While.n_iter" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+<dl class="py attribute">
+<dt class="sig sig-object py" id="sofia.ir.While.output_fields">
+<span class="sig-name descname"><span class="pre">output_fields</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Tuple</span></span><a class="headerlink" href="#sofia.ir.While.output_fields" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="sofia.ir.While.transform">
 <span class="sig-name descname"><span class="pre">transform</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#sofia.ir.While.transform" title="Link to this definition">¶</a></dt>
@@ -2142,7 +2156,7 @@ through multiple <cite>.transform()</cite> calls) eventually expand to just
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="sofia.ir.While.defaults">
-<span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'max_iter':</span> <span class="pre">None,</span> <span class="pre">'n_iter':</span> <span class="pre">None}</span></span><a class="headerlink" href="#sofia.ir.While.defaults" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'max_iter':</span> <span class="pre">None,</span> <span class="pre">'n_iter':</span> <span class="pre">None,</span> <span class="pre">'output_fields':</span> <span class="pre">()}</span></span><a class="headerlink" href="#sofia.ir.While.defaults" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -2381,9 +2395,10 @@ through multiple <cite>.transform()</cite> calls) eventually expand to just
 </li>
 <li><a class="reference internal" href="#sofia.ir.SolveCirculant"><code class="docutils literal notranslate"><span class="pre">SolveCirculant</span></code></a><ul>
 <li><a class="reference internal" href="#sofia.ir.SolveCirculant.x"><code class="docutils literal notranslate"><span class="pre">SolveCirculant.x</span></code></a></li>
-<li><a class="reference internal" href="#sofia.ir.SolveCirculant.expr"><code class="docutils literal notranslate"><span class="pre">SolveCirculant.expr</span></code></a></li>
+<li><a class="reference internal" href="#sofia.ir.SolveCirculant.exprs"><code class="docutils literal notranslate"><span class="pre">SolveCirculant.exprs</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.SolveCirculant.b"><code class="docutils literal notranslate"><span class="pre">SolveCirculant.b</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.SolveCirculant.default_assumptions"><code class="docutils literal notranslate"><span class="pre">SolveCirculant.default_assumptions</span></code></a></li>
+<li><a class="reference internal" href="#sofia.ir.SolveCirculant.defaults"><code class="docutils literal notranslate"><span class="pre">SolveCirculant.defaults</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#sofia.ir.SolveSparse"><code class="docutils literal notranslate"><span class="pre">SolveSparse</span></code></a><ul>
@@ -2434,6 +2449,7 @@ through multiple <cite>.transform()</cite> calls) eventually expand to just
 <li><a class="reference internal" href="#sofia.ir.While.body"><code class="docutils literal notranslate"><span class="pre">While.body</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.While.max_iter"><code class="docutils literal notranslate"><span class="pre">While.max_iter</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.While.n_iter"><code class="docutils literal notranslate"><span class="pre">While.n_iter</span></code></a></li>
+<li><a class="reference internal" href="#sofia.ir.While.output_fields"><code class="docutils literal notranslate"><span class="pre">While.output_fields</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.While.transform"><code class="docutils literal notranslate"><span class="pre">While.transform()</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.While.default_assumptions"><code class="docutils literal notranslate"><span class="pre">While.default_assumptions</span></code></a></li>
 <li><a class="reference internal" href="#sofia.ir.While.defaults"><code class="docutils literal notranslate"><span class="pre">While.defaults</span></code></a></li>
@@ -2452,7 +2468,7 @@ through multiple <cite>.transform()</cite> calls) eventually expand to just
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=f2a0f747"></script>
+</div><script src="../_static/documentation_options.js?v=aaab88d8"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
